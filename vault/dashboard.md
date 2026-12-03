@@ -1,4 +1,6 @@
-# Dashboard
+---
+title: Dashboard
+---
 
 > 在 Obsidian 中打开，并安装社区插件 **Dataview** 后，下面的查询会渲染成实时表格。在 GitHub 上只会显示查询代码；网站上不发布本页，静态列表见 [来源](sources/index.md) 和 [概念](concepts/index.md)。
 

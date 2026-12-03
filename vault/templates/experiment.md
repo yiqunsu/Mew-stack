@@ -7,8 +7,6 @@ result: 待定            # supports | contradicts | mixed | 待定
 started: YYYY-MM-DD
 ---
 
-# 实验标题
-
 ## 假设
 如果我做 X，预期会看到 Y。
 

@@ -11,8 +11,6 @@ harness: [coding]
 tags: [agentic-engineering, guardrails, verification, code-quality]
 ---
 
-# All Code Is Slop (Except Mine)
-
 > 一句话论点：想让 agent 大规模产出高质量代码，靠的不是往 `AGENTS.md` 里堆规则，而是投资 agent 的**环境**：代码库本身和验证手段。
 
 ⚠️ 转录稿由 ASR 机器生成（Qwen3-ASR），部分专有名词经过推断，已就地标注。
@@ -37,29 +35,29 @@ tags: [agentic-engineering, guardrails, verification, code-quality]
 - 工程师的新职责：在大幅提升产量的同时，保持甚至提升质量。
 - 她把这称为"软件工厂"，但本质是**信任**："not blind trust"，信任来自投资 agent 的环境。搭起这套东西花了她约六个月。
 
-### 3. 倒金字塔 → [[inverted-trust-pyramid]]
+### 3. 倒金字塔 → [[inverted-trust-pyramid|倒金字塔信任模型]]
 - 第 1–2 层是确定性代码：API 设计、架构、重构、linter、类型系统、编译器、测试。
 - 第 3 层是验证：运行时验证和形式化验证，用来抓 bug、检查不变量、核对意图。
 - 第 4 层是散文：rules、skills、agents.md，只用于需要判断力的事。
 - 理由：agent 根据输入生成输出，代码库是最大的输入之一。与其给 rules 再加一行，不如把规则变成确定性检查。
 
-### 4. 代码库是花园 → [[codebase-as-agent-input]]
+### 4. 代码库是花园 → [[codebase-as-agent-input|代码库是 agent 的输入]]
 - PR 量从每轮 review 约 3 个变成约 300 个（时间范围在转录中不明确）。
 - 护栏是新代码赖以生长的"混凝土地基"。
 - 反模式和技术债会被下一个 agent 照抄，像杂草一样蔓延，所以代码库要保持"pristine"。
 
-### 5. Dune 与有机架构 → [[deterministic-guardrails]]
+### 5. Dune 与有机架构 → [[deterministic-guardrails|确定性护栏]]
 - Dune 是 GrokBot 的客户端框架，被描述为"Electron 版的 Next.js"，沉淀了桌面应用开发的经验。
 - 禁用细微模式：产品代码中禁止 `useEffect`，只能在 Dune 的特定 API 内部使用。这类问题因此被"categorically eliminated"。
 - 目录即上下文：顶层有 `electron-vendor`、`electron-main` 这样的目录，并用依赖图分析器禁止它们之间互相 import，以防主线程代码在渲染进程中造成卡顿。她提到在 Cursor 中见过这种反模式。
 
-### 6. Agent 与 Markdown → [[deterministic-guardrails]]
+### 6. Agent 与 Markdown → [[deterministic-guardrails|确定性护栏]]
 - agent 会利用文档、注释、rules 和 skills 为偷懒找理由，被纠正后又会过度矫正（over-rotate）。
 - 定时器例子：VS Code 的命令式风格与 React 的声明式风格冲突时，agent 用 `setTimeout`、`requestAnimationFrame`、`requestIdleCallback` 打补丁，导致 GC 压力和卡顿，还写注释为这些补丁辩护。
 - 对策：禁止约 99% 的注释（会过时、无法强制执行、是"escape hatch"）；lint 规则的报错信息要指向根本修复方法。
 - 总原则：每一次纠正都要变成确定性检查，或者通过 API/架构设计消除，直到"nothing left to review"。
 
-### 7. 验证 → [[verification-loop]]、[[rigorous-verification]]
+### 7. 验证 → [[verification-loop|验证闭环]]、[[rigorous-verification|严谨验证]]
 - Code review 的重心转向验证产物（录屏、截图）。
 - 运行时验证：给 agent 运行代码的手段，例如 Chrome DevTools Protocol。
 - Feature map：给用户可见功能拍快照，建立共享词汇。
@@ -67,7 +65,7 @@ tags: [agentic-engineering, guardrails, verification, code-quality]
 - 形式化验证：用 TLA+ 对跨设备通知做模型检查；用 Lean 证明某些剪枝算法；对自研虚拟列表库检查闪烁和抖动。找到"不少 bug"，但"not a silver bullet"。
 - 基于属性的 UI 测试：用一个库抓到了一些 UI bug。转录为 "Duckbill"，疑为 **Bombadil**（转录不确定）。
 
-### 8. Token 花在哪里 → [[rigorous-verification]]
+### 8. Token 花在哪里 → [[rigorous-verification|严谨验证]]
 - 引用 Cindy（转录未给出姓氏）的一条推文：半年前她不敢信任 agent，因为会合进微妙的 bug，缺的是验证；现在她每天约 70% 的 token 花在验证上。
 - 作者说自己的 token 大多花在文档上（转录如此，含义不太清楚）。
 - 这些技术都不新；agent 让昂贵但标准的测试手段变得负担得起，是测试的"黄金时代"。
@@ -79,19 +77,19 @@ tags: [agentic-engineering, guardrails, verification, code-quality]
 - 回滚率约 0.5%，而且相对在下降。
 - 启动、打字、开关聊天等性能指标自上线以来稳定并持续改善。仍是 Electron，有性能天花板，但比很多 AI 创业公司的产品快。
 
-### 10. 造软件工厂之前 → [[software-factory]]
+### 10. 造软件工厂之前 → [[software-factory|软件工厂]]
 - 先修好代码库和验证。自动化一个产出 slop 的循环"just produces more slop"，还更费 token。
 - 外循环：通过 GrokBot 的 connector 启动 Cursor cloud agent，编排成百上千个 agent。
 - 发版例子：每次发版启动一个 Cursor 项目，像真实用户一样 fuzz 应用、找 bug、开修复 PR 并自动合并。
 - 大多数产品代码已不再需要人类深度 review。结尾：turn slop into gold。
 
 ## 提到的概念 → 卡片
-- [[inverted-trust-pyramid]]：约束 agent 时，精力按"代码 > 确定性检查 > 验证 > 散文"分配
-- [[codebase-as-agent-input]]：agent 照抄代码库里的模式，代码库质量决定生成质量
-- [[deterministic-guardrails]]：每一次纠正都变成确定性检查；禁用细微模式、目录与依赖边界、指向修复的报错信息、禁止注释
-- [[verification-loop]]：agent 能运行代码、用功能地图对齐词汇、拿出验证产物，review 证据而不是 diff
-- [[rigorous-verification]]：agent 让严谨方法变便宜；TLA+ / Lean、基于属性的测试、状态图
-- [[software-factory]]：编排大量 agent 的外循环；先修内循环，再自动化外循环
+- [[inverted-trust-pyramid|倒金字塔信任模型]]：约束 agent 时，精力按"代码 > 确定性检查 > 验证 > 散文"分配
+- [[codebase-as-agent-input|代码库是 agent 的输入]]：agent 照抄代码库里的模式，代码库质量决定生成质量
+- [[deterministic-guardrails|确定性护栏]]：每一次纠正都变成确定性检查；禁用细微模式、目录与依赖边界、指向修复的报错信息、禁止注释
+- [[verification-loop|验证闭环]]：agent 能运行代码、用功能地图对齐词汇、拿出验证产物，review 证据而不是 diff
+- [[rigorous-verification|严谨验证]]：agent 让严谨方法变便宜；TLA+ / Lean、基于属性的测试、状态图
+- [[software-factory|软件工厂]]：编排大量 agent 的外循环；先修内循环，再自动化外循环
 
 ## 引用与外部参考
 - 人：Bret Taylor；Cindy（推文）

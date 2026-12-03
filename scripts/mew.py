@@ -452,7 +452,16 @@ def check_links(r):
             merged[old] = n.name
     for p in all_markdown():
         rel = p.relative_to(ROOT).as_posix()
-        for raw in WIKILINK_RE.findall(strip_code(p.read_text(encoding="utf-8"))):
+        text = p.read_text(encoding="utf-8")
+        body = strip_code(split_frontmatter(text)[1])
+        if re.search(r"^# ", body, flags=re.M):
+            r.error(rel, "remove the '# ...' heading; the page title comes from the frontmatter title "
+                         "(see .rule/writing.md).")
+        for raw in WIKILINK_RE.findall(body):
+            if not re.search(r"\\?\|", raw):
+                r.error(rel, "[[{}]] has no display name; write [[{}|中文名]] so readers see a title, "
+                             "not a file name (see .rule/writing.md).".format(raw, link_target(raw)))
+        for raw in WIKILINK_RE.findall(strip_code(text)):
             target = link_target(raw)
             if target in existing:
                 continue

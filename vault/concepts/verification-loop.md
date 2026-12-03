@@ -11,7 +11,7 @@ created: 2026-12-03
 updated: 2026-12-03
 ---
 
-# 验证闭环（Verification Loop）
+*Verification Loop*
 
 <!-- 概念卡是上层的概念层：它会不断吸收新来源、融合相近的卡，越长越丰满。只吸收，不评判；讨论放到 discussions/。 -->
 
@@ -19,7 +19,7 @@ updated: 2026-12-03
 让 agent 自己运行代码、观察结果并拿出证据，人只需看证据而不必读 diff：能运行 → 有共同的功能词汇 → 产出验证产物，构成一个闭环。
 
 ## 展开
-这是 [[inverted-trust-pyramid]] 第 3 层中偏日常的部分；更强的验证手段见 [[rigorous-verification]]。
+这是 [[inverted-trust-pyramid|倒金字塔信任模型]] 第 3 层中偏日常的部分；更强的验证手段见 [[rigorous-verification|严谨验证]]。
 
 ### 1. 能运行：运行时验证（Runtime Verification）
 - 给 agent 一种真正运行代码、操作界面、观察结果的手段，让它自己闭环验证，而不是写完就交。
@@ -69,7 +69,7 @@ PR 描述中的验证一节：
 ```
 
 ## 各家视角
-### 来源：[[2026-11-11-lauren-tan-all-code-is-slop]]
+### 来源：[[2026-11-11-lauren-tan-all-code-is-slop|All Code Is Slop (Except Mine)]]
 - 运行时验证是给 agent 运行代码的手段，例如 CDP；他们还做了 agent 复用的自定义 CLI，以节省 token 并提升可测试性。
 - Feature map 对用户可见的功能做快照，提供共享词汇。
 - Code review 已转向检查验证产物，例如录屏和截图；她团队的大部分产品代码不再需要人类深度 review。

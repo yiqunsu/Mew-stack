@@ -11,7 +11,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 
-# 中文名（English Name）
+*English Name*
 
 <!-- 概念卡是上层的概念层：它会不断吸收新来源、融合相近的卡，越长越丰满。只吸收，不评判；讨论放到 discussions/。 -->
 

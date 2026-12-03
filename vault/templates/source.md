@@ -11,8 +11,6 @@ harness: []             # 所属 harness 路径，取值为 vault/harness/ 下�
 tags: []
 ---
 
-# 原标题
-
 > 一句话论点：……
 
 ## 背景

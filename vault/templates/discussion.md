@@ -6,8 +6,6 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 
-# 讨论主题
-
 ## 话题
 要讨论的是什么。
 

@@ -7,8 +7,6 @@ encoded_in: []          # stack/ 中实现它的 skill、规则或模板路径
 created: YYYY-MM-DD
 ---
 
-# 原则标题
-
 ## 原则
 一句话。
 

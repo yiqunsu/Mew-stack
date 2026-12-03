@@ -11,7 +11,7 @@ created: 2026-12-03
 updated: 2026-12-03
 ---
 
-# 确定性护栏（Deterministic Guardrails）
+*Deterministic Guardrails*
 
 <!-- 概念卡是上层的概念层：它会不断吸收新来源、融合相近的卡，越长越丰满。只吸收，不评判；讨论放到 discussions/。 -->
 
@@ -19,7 +19,7 @@ updated: 2026-12-03
 用代码结构和自动检查来约束 agent，而不是靠文字规则：每一次纠正都变成一条必然会执行的检查，让一整类错误不再可能出现。
 
 ## 展开
-这是 [[inverted-trust-pyramid]] 第 1–2 层的具体做法，包含护栏怎么长出来、长成什么形态、怎么给 agent 反馈。
+这是 [[inverted-trust-pyramid|倒金字塔信任模型]] 第 1–2 层的具体做法，包含护栏怎么长出来、长成什么形态、怎么给 agent 反馈。
 
 ### 1. 护栏怎么长出来：纠正即检查（Corrections Become Checks）
 - 每一次在 review 中纠正 agent，都把这次纠正变成一条确定性检查，或者通过 API/架构设计让这类错误不再可能出现，直到没有什么需要人来 review。
@@ -114,7 +114,7 @@ setTimeout(() => setValue(model.getValue()), 0);
 4. 从此这类评论再也不需要了
 
 ## 各家视角
-### 来源：[[2026-11-11-lauren-tan-all-code-is-slop]]
+### 来源：[[2026-11-11-lauren-tan-all-code-is-slop|All Code Is Slop (Except Mine)]]
 - 每一次纠正都要变成确定性检查，或者通过 API/架构设计消除，直到"nothing left to review"。她的这套环境是在约六个月里逐步搭起来的。
 - 在 GrokBot 中，`useEffect` 在产品代码里被禁用，只能在 Dune 框架的特定 API 内部使用。
 - GrokBot 中有 `electron-vendor`、`electron-main` 等顶层目录，用依赖图分析器禁止它们互相 import，防止主线程代码在渲染端造成卡顿。她提到在 Cursor 中见过这种反模式。

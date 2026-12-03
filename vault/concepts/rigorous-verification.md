@@ -11,7 +11,7 @@ created: 2026-12-03
 updated: 2026-12-03
 ---
 
-# 严谨验证（Rigorous Verification）
+*Rigorous Verification*
 
 <!-- 概念卡是上层的概念层：它会不断吸收新来源、融合相近的卡，越长越丰满。只吸收，不评判；讨论放到 discussions/。 -->
 
@@ -19,7 +19,7 @@ updated: 2026-12-03
 形式化验证、基于属性的测试、状态图这些严谨方法早就存在，过去因为人力成本太高而少有人用；agent 让它们变得便宜，于是成了验证 agent 代码的有力手段。
 
 ## 展开
-这是 [[inverted-trust-pyramid]] 第 3 层中更强的部分；日常的运行与取证见 [[verification-loop]]。
+这是 [[inverted-trust-pyramid|倒金字塔信任模型]] 第 3 层中更强的部分；日常的运行与取证见 [[verification-loop|验证闭环]]。
 
 ### 1. 核心论点：严谨变便宜（Cheap Rigor）
 - 这些技术都不新。一项技术过去被判定为"不值得"，往往是基于人写代码的成本；agent 改变了成本结构，这个判断需要重新做一遍。所以现在被称为软件测试的"黄金时代"。
@@ -85,7 +85,7 @@ stateDiagram-v2
 - 用状态图从用户视角画出"未读 → 已读 → 归档"的流转，交给人 review
 
 ## 各家视角
-### 来源：[[2026-11-11-lauren-tan-all-code-is-slop]]
+### 来源：[[2026-11-11-lauren-tan-all-code-is-slop|All Code Is Slop (Except Mine)]]
 - 她引用 Cindy（转录未给出姓氏）的推文：半年前不信任 agent 是因为会合进微妙 bug，缺的是验证；现在她每天约 70% 的 token 花在验证上。作者说这些技术都不新，agent 让昂贵但标准的测试手段变得负担得起。
 - 他们用 TLA+ 对跨设备通知做模型检查，用 Lean 证明某些剪枝算法，还对自研虚拟列表库检查闪烁和抖动。找到了"不少 bug"，她也说这"not a silver bullet"。
 - 她提到用一个基于属性的 UI 测试库抓到了一些 UI bug。转录为 "Duckbill"，疑为 Bombadil（转录不确定）。背景补充：Bombadil 是 Antithesis 开源的工具，会自动探索 Web UI 并检查用时序逻辑描述的性质。

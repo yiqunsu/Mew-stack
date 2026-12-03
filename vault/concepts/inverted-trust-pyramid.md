@@ -10,7 +10,7 @@ created: 2026-12-03
 updated: 2026-12-03
 ---
 
-# 倒金字塔信任模型（Inverted Trust Pyramid）
+*Inverted Trust Pyramid*
 
 ## 一句话
 约束 agent 时，精力优先投在约束力最强的地方：代码结构 > 确定性检查 > 验证 > 散文规则。
@@ -34,7 +34,7 @@ updated: 2026-12-03
 - ✅✅ 第 1 层：框架提供 `useSubscription` 等高层 API，让 effect 根本没有必要出现
 
 ## 各家视角
-### 来源：[[2026-11-11-lauren-tan-all-code-is-slop]]
+### 来源：[[2026-11-11-lauren-tan-all-code-is-slop|All Code Is Slop (Except Mine)]]
 这是演讲的骨架。她称之为 "inverse pyramid"，并给出明确建议：把规则变成确定性检查，而不是给 rules 或 agent 的 .md 再加一行。
 
 ## 相关的既有思想

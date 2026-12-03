@@ -10,7 +10,7 @@ created: 2026-12-03
 updated: 2026-12-03
 ---
 
-# 代码库是 agent 的输入（Codebase as Garden）
+*Codebase as Garden*
 
 ## 一句话
 agent 会模仿它在代码库里看到的模式，所以代码库的质量会被复制和放大到之后生成的每一行代码里。
@@ -24,7 +24,7 @@ agent 会模仿它在代码库里看到的模式，所以代码库的质量会�
 代码库里有一处 `// eslint-disable-next-line` 加 `setTimeout` 的 hack，下一个 agent 遇到类似问题时，很可能搜到它并照抄，于是同一个 hack 出现第二处、第三处。
 
 ## 各家视角
-### 来源：[[2026-11-11-lauren-tan-all-code-is-slop]]
+### 来源：[[2026-11-11-lauren-tan-all-code-is-slop|All Code Is Slop (Except Mine)]]
 花园比喻：护栏是新代码赖以生长的"混凝土地基"；反模式和技术债像杂草，会被下一个 agent 复制，所以代码库要保持"pristine"。
 
 ## 相关的既有思想
