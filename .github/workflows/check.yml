@@ -1,0 +1,35 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  knowledge-base:
+    name: Knowledge base
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate notes, links and generated sections
+        run: python3 scripts/mew.py check
+
+  commit-messages:
+    name: Commit messages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Lint pull request commits
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/mew.py lint-commits "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+      - name: Lint pushed commits
+        if: github.event_name == 'push'
+        run: python3 scripts/mew.py lint-commits "${{ github.event.before }}..${{ github.sha }}"

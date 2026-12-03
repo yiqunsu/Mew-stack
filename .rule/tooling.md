@@ -11,7 +11,7 @@
 | `python3 scripts/mew.py build` | 重新生成自动区块：INDEX.md 的来源表和概念表、README.md 的徽章和知识快照 | 新增或修改了 source、concept、CHANGELOG 之后 |
 | `python3 scripts/mew.py check` | 检查 frontmatter、harness 取值、双链、融合残留、Harness 谱系是否完整、自动区块是否最新 | `build` 之后、提交之前 |
 | `python3 scripts/mew.py lint-commits <range>` | 按 [git.md](git.md) 检查一段提交的 message | 推送之前，例如 `origin/main..HEAD` |
-| `python3 scripts/mew.py lint-msg <file>` | 检查单条 commit message | 写完 commit message 之后 |
+| `python3 scripts/mew.py lint-msg <file>` | 检查单条 commit message | 由 commit-msg hook 调用 |
 
 标准流程：改内容 → `build` → `check` → 提交。
 
@@ -22,6 +22,10 @@
 ## 报错处理
 - 每条报错都写明了修复方法，照做即可。
 - 不要为了让检查通过而绕过规则，例如删掉必填字段、把链接改成纯文本。确实需要调整规则时，先向用户提议。
+
+## CI 与本地 hooks
+- 每次推送到 `main` 和每个 PR 都会在 GitHub Actions 中运行 `check` 和 `lint-commits`（`.github/workflows/check.yml`）。
+- 运行 `sh scripts/install-hooks.sh` 可以在本地安装同样的检查：提交前运行 `check`，写完 commit message 后运行 `lint-msg`。
 
 ## 修改 mew 本身
 - 新增一条规则时，优先考虑能否在 `mew.py` 里写成检查，而不只是写进文档。

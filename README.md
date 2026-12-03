@@ -14,6 +14,7 @@
 <img alt="sources" src="https://img.shields.io/badge/sources-1-b48ead">
 <img alt="concepts" src="https://img.shields.io/badge/concepts-6-b48ead">
 <img alt="harness paths" src="https://img.shields.io/badge/harness_paths-2-b48ead">
+<a href="https://github.com/yiqunsu/Mew-stack/actions/workflows/check.yml"><img alt="check" src="https://github.com/yiqunsu/Mew-stack/actions/workflows/check.yml/badge.svg"></a>
 <img alt="last commit" src="https://img.shields.io/github/last-commit/yiqunsu/Mew-stack?color=6c757d">
 </p>
 <!-- mew:badges:end -->
@@ -47,6 +48,7 @@ Mew-stack 从各路高手那里吸收 Agent Harness 方法论，整理成一个*
 
 - **agent 负责维护**：摄入来源、整理概念卡、生成索引、运行检查。
 - **人负责决策**：哪些概念值得实验、哪些原则值得采纳、卡片如何融合。
+- **规则会自动执行**：仓库的约定写成了检查脚本，每次提交都会在 CI 中运行。
 
 ## 名字的由来
 
@@ -132,6 +134,12 @@ python3 scripts/mew.py build
 python3 scripts/mew.py check
 ```
 
+**安装本地 git hooks（可选）**：提交前自动检查内容和 commit message。
+
+```bash
+sh scripts/install-hooks.sh
+```
+
 **随手收藏**：在手机上看到好文章时，用 [Ingest request](../../issues/new?template=ingest-request.yml) 模板开一个 issue，之后让 agent 批量摄入。
 
 ## 知识快照
@@ -159,7 +167,7 @@ Mew-stack/
 ├── discussions/    不同取向的讨论与选择
 ├── stack/          可执行资产：skills、lint 规则、项目模板
 ├── _templates/     各类笔记的模板
-├── scripts/        mew CLI
+├── scripts/        mew CLI 与 git hooks
 ├── assets/         图片资源
 ├── INDEX.md        总索引（Harness 谱系由人维护，表格自动生成）
 ├── CLAUDE.md       agent 的红线与规则地图
