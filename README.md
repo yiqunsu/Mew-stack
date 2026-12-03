@@ -10,7 +10,7 @@
 <!-- 徽章由 `python3 scripts/mew.py build` 自动生成，请勿手改。 -->
 <!-- mew:badges:start -->
 <p align="center">
-<img alt="version" src="https://img.shields.io/badge/version-0.2.0-ff8fb1">
+<img alt="version" src="https://img.shields.io/badge/version-0.3.0-ff8fb1">
 <img alt="sources" src="https://img.shields.io/badge/sources-1-b48ead">
 <img alt="concepts" src="https://img.shields.io/badge/concepts-6-b48ead">
 <img alt="harness paths" src="https://img.shields.io/badge/harness_paths-2-b48ead">
@@ -180,7 +180,7 @@ Mew-stack/
 
 - [x] **v0.1**：知识金字塔、`/ingest`、第一份来源
 - [x] **v0.2**：README、更新日志、版本发布、issue 与 PR 模板
-- [ ] **v0.3**：`mew` CLI、CI 检查、自动生成索引、Obsidian 仪表盘
+- [x] **v0.3**：`mew` CLI、CI 检查、自动生成索引、Obsidian 仪表盘
 - [ ] **v0.4**：用 Quartz 发布可浏览的网站
 - [ ] **以后**：有真实需求时，再考虑可操作的界面
 

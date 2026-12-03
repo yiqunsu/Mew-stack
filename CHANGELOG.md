@@ -10,6 +10,26 @@ All notable changes to Mew-stack are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+Guardrails: the rules in CLAUDE.md become automated checks.
+
+### Added
+- `scripts/mew.py` with `check`, `build`, `lint-commits` and `lint-msg` commands
+- `check` validates frontmatter, harness values, wikilinks, merged cards, the
+  curated harness map, and whether generated sections are up to date
+- `build` generates the source and concept tables in INDEX.md and the badges
+  and knowledge snapshot in README.md
+- GitHub Actions workflow that runs `check` and lints commit messages on every
+  push and pull request
+- Optional git hooks (`scripts/install-hooks.sh`) that run the same checks locally
+- `.rule/tooling.md` describing when agents run each command
+- Obsidian dashboard (DASHBOARD.md) built on the Dataview plugin
+
+### Changed
+- INDEX.md tables are generated instead of maintained by hand
+- `/ingest` and the merge procedure finish with `build` and `check`
+
 ## [0.2.0] - 2026-12-04
 
 Presentation: a README and project files that make the repository easy for
@@ -35,6 +55,7 @@ First version of the knowledge base.
 - Agent rules split into always-on red lines (CLAUDE.md) and on-demand files (`.rule/`)
 - English conventions for commits, pull requests and issues
 
-[Unreleased]: https://github.com/yiqunsu/Mew-stack/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/yiqunsu/Mew-stack/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/yiqunsu/Mew-stack/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/yiqunsu/Mew-stack/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/yiqunsu/Mew-stack/releases/tag/v0.1.0
