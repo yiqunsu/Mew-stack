@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Mew-stack logo">
+  <defs>
+    <linearGradient id="mew-stroke" gradientUnits="userSpaceOnUse" x1="325" y1="440" x2="960" y2="870">
+      <stop offset="0" stop-color="#fbd3ee"/>
+      <stop offset="0.5" stop-color="#dba6ea"/>
+      <stop offset="1" stop-color="#a77bf0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#160820"/>
+  <g transform="translate(256 256) scale(0.62) translate(-642 -655)" fill="none" stroke="url(#mew-stroke)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="16">
+      <path d="M 565,862 C 440,862 325,782 325,650 C 325,602 341,570 360,543 C 351,505 345,470 351,449 C 358,424 390,424 421,440 C 452,456 470,468 500,464 C 530,458 550,456 565,456 C 580,456 600,458 630,464 C 660,468 678,456 709,440 C 740,424 772,424 779,449 C 785,470 779,505 770,543 C 789,570 805,602 805,650 C 805,782 690,862 565,862"/>
+      <path d="M 565,862 C 700,862 880,852 930,760 C 955,712 940,664 900,630"/>
+      <path d="M 900,630 C 852,594 838,548 850,508 C 862,472 886,452 902,446 C 927,456 956,492 959,532 C 961,572 937,607 900,630"/>
+      <path d="M 900,630 C 864,652 845,682 848,724"/>
+      <path d="M 880,520 H 914 M 880,555 H 914 M 872,674 H 904 M 870,709 H 904" stroke-width="13"/>
+    </g>
+  </g>
+</svg>
