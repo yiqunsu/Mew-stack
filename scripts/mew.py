@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+VAULT = ROOT / "vault"  # the Obsidian vault; the website publishes this folder
 REPO_SLUG = "yiqunsu/Mew-stack"
 
 SOURCE_TYPES = {"talk", "article", "paper", "repo", "thread"}
@@ -30,10 +31,15 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 WIKILINK_RE = re.compile(r"\[\[([^\]]+?)\]\]")
 
-# Content directories whose notes carry frontmatter. README.md files are guides, not notes.
+# Folders in vault/ whose notes carry frontmatter. index.md files are folder pages, not notes.
 NOTE_DIRS = ["sources", "concepts", "principles", "experiments", "discussions"]
-# Files that are not part of the knowledge graph (examples and placeholders live here).
-LINK_SCAN_EXCLUDE = {"_templates"}
+# One page per harness path: vault/harness/<path>.md.
+HARNESS_DIR = "harness"
+HARNESS_FIELDS = ["title", "summary", "tags"]
+# Folders in vault/ that are not part of the knowledge graph (examples and placeholders live here).
+LINK_SCAN_EXCLUDE = {"templates"}
+# Maturity of a concept card, used for the progress bars on the home page.
+STATUS_WEIGHT = {"candidate": 0, "tested": 1, "evergreen": 2}
 
 
 # --------------------------------------------------------------------------- parsing
@@ -141,28 +147,34 @@ class Note:
 def load_notes():
     notes = []
     for d in NOTE_DIRS:
-        for p in sorted((ROOT / d).glob("*.md")):
-            if p.name != "README.md":
+        for p in sorted((VAULT / d).glob("*.md")):
+            if p.name != "index.md":
                 notes.append(Note(p))
     return notes
 
 
+def load_harness_pages():
+    """Return {path name: Note} for vault/harness/<path>.md."""
+    return {p.stem: Note(p) for p in sorted((VAULT / HARNESS_DIR).glob("*.md")) if p.name != "index.md"}
+
+
 def all_markdown():
-    for p in sorted(ROOT.rglob("*.md")):
-        parts = p.relative_to(ROOT).parts
-        if parts[0] in LINK_SCAN_EXCLUDE or parts[0].startswith(".git") or parts[0] == ".obsidian":
+    for p in sorted(VAULT.rglob("*.md")):
+        parts = p.relative_to(VAULT).parts
+        if parts[0] in LINK_SCAN_EXCLUDE or parts[0] == ".obsidian":
             continue
         yield p
 
 
-def index_section(text, heading):
-    """Return the text of a '## heading' section of INDEX.md."""
+def section(text, heading):
+    """Return the text of a '## heading' section."""
     m = re.search(r"^## " + re.escape(heading) + r"\n(.*?)(?=^## |\Z)", text, flags=re.S | re.M)
     return m.group(1) if m else ""
 
 
-def harness_paths(index_text):
-    return re.findall(r"^### `([a-z0-9-]+)`", index_section(index_text, "Harness 谱系"), flags=re.M)
+def lineage(page):
+    """Names linked from the hand-curated「谱系」section of a harness page."""
+    return {link_target(m) for m in WIKILINK_RE.findall(strip_code(section(page.body, "谱系")))}
 
 
 # --------------------------------------------------------------------------- generators
@@ -192,18 +204,63 @@ def gen_sources_table(notes):
     return "\n".join(rows)
 
 
-def gen_concepts_table(notes):
-    rows = ["| 概念 | English | 状态 | Harness | 来源数 | 已融合 | 更新 |", "|---|---|---|---|---|---|---|"]
-    concepts = [n for n in notes if n.kind == "concepts"]
+def gen_concepts_table(notes, harness=None):
+    """All concept cards, or a narrower table of one harness path's cards."""
+    if harness is None:
+        rows = ["| 概念 | English | 状态 | Harness | 来源数 | 已融合 | 更新 |", "|---|---|---|---|---|---|---|"]
+    else:
+        rows = ["| 概念 | English | 状态 | 来源数 |", "|---|---|---|---|"]
+    concepts = [n for n in notes if n.kind == "concepts" and (harness is None or harness in n.meta.get("harness", []))]
+    if not concepts:
+        return "（暂无概念卡。）"
     order = {s: i for i, s in enumerate(STATUSES)}
     for n in sorted(concepts, key=lambda n: (order.get(n.meta.get("status"), 9), n.name)):
         m = n.meta
         english = next((a for a in m.get("aliases", []) if re.match(r"^[A-Za-z]", a)), "")
-        rows.append("| [[{}\\|{}]] | {} | {} | {} | {} | {} | {} |".format(
-            n.name, cell(m.get("title", n.name)), cell(english), m.get("status", ""),
-            ", ".join(m.get("harness", [])), len(n.links("sources")),
-            len(m.get("merged_from", [])), m.get("updated", "")))
+        link = "[[{}\\|{}]]".format(n.name, cell(m.get("title", n.name)))
+        if harness is None:
+            rows.append("| {} | {} | {} | {} | {} | {} | {} |".format(
+                link, cell(english), m.get("status", ""), ", ".join(m.get("harness", [])),
+                len(n.links("sources")), len(m.get("merged_from", [])), m.get("updated", "")))
+        else:
+            rows.append("| {} | {} | {} | {} |".format(link, cell(english), m.get("status", ""), len(n.links("sources"))))
     return "\n".join(rows)
+
+
+def ordered_paths(pages):
+    """Harness paths in display order: specific paths first, general last."""
+    return sorted(pages, key=lambda p: (p == "general", p))
+
+
+def in_path(notes, kind, path):
+    return [n for n in notes if n.kind == kind and path in n.meta.get("harness", [])]
+
+
+def maturity(concepts):
+    """Percent of the way from candidate to evergreen, over cards that are not rejected."""
+    live = [n for n in concepts if n.meta.get("status") in STATUS_WEIGHT]
+    if not live:
+        return 0
+    return round(100 * sum(STATUS_WEIGHT[n.meta["status"]] for n in live) / (2 * len(live)))
+
+
+def gen_harness_overview(notes, pages):
+    rows = ["| 路径 | 关注的问题 | 来源 | 概念 | 成熟度 |", "|---|---|---|---|---|"]
+    for p in ordered_paths(pages):
+        con = in_path(notes, "concepts", p)
+        rows.append("| [[{}\\|{}]] | {} | {} | {} | {}% |".format(
+            p, cell(pages[p].meta.get("title", p)), cell(pages[p].meta.get("summary", "")),
+            len(in_path(notes, "sources", p)), len(con), maturity(con)))
+    return "\n".join(rows)
+
+
+def gen_harness_cards(notes, path):
+    sources = sorted(in_path(notes, "sources", path), key=lambda n: n.meta.get("date", ""), reverse=True)
+    lines = ["### 来源", ""]
+    lines += ["- {} · [[{}\\|{}]]（{}）".format(n.meta.get("date", ""), n.name, n.meta.get("title", n.name),
+                                             n.meta.get("author", "")) for n in sources] or ["（暂无来源。）"]
+    lines += ["", "### 概念卡", "", gen_concepts_table(notes, path)]
+    return "\n".join(lines)
 
 
 def gen_readme_badges(notes, paths):
@@ -229,21 +286,24 @@ def gen_readme_badges(notes, paths):
 
 def gen_readme_snapshot(notes, paths):
     rows = ["| Harness 路径 | 来源 | 概念 |", "|---|---|---|"]
-    for p in paths:
-        n_src = sum(1 for n in notes if n.kind == "sources" and p in n.meta.get("harness", []))
-        n_con = sum(1 for n in notes if n.kind == "concepts" and p in n.meta.get("harness", []))
-        rows.append("| `{}` | {} | {} |".format(p, n_src, n_con))
+    for p in ordered_paths(paths):
+        rows.append("| [`{0}`](vault/harness/{0}.md) | {1} | {2} |".format(
+            p, len(in_path(notes, "sources", p)), len(in_path(notes, "concepts", p))))
     counts = {s: sum(1 for n in notes if n.kind == "concepts" and n.meta.get("status") == s) for s in STATUSES}
     status_line = "概念卡状态：" + " · ".join("`{}` {}".format(s, counts[s]) for s in STATUSES)
     return "\n".join(rows) + "\n\n" + status_line
 
 
-def generated_blocks(notes, index_text):
-    paths = harness_paths(index_text)
-    return {
-        "INDEX.md": {"sources": gen_sources_table(notes), "concepts": gen_concepts_table(notes)},
-        "README.md": {"badges": gen_readme_badges(notes, paths), "snapshot": gen_readme_snapshot(notes, paths)},
+def generated_blocks(notes, pages):
+    blocks = {
+        "README.md": {"badges": gen_readme_badges(notes, pages), "snapshot": gen_readme_snapshot(notes, pages)},
+        "vault/sources/index.md": {"sources": gen_sources_table(notes)},
+        "vault/concepts/index.md": {"concepts": gen_concepts_table(notes)},
+        "vault/harness/index.md": {"paths": gen_harness_overview(notes, pages)},
     }
+    for p, page in pages.items():
+        blocks[page.rel] = {"cards": gen_harness_cards(notes, p)}
+    return blocks
 
 
 def replace_block(text, name, content):
@@ -255,9 +315,8 @@ def replace_block(text, name, content):
 
 def render(notes):
     """Return {path: new_text} for every file with generated blocks."""
-    index_text = (ROOT / "INDEX.md").read_text(encoding="utf-8")
     out = {}
-    for rel, blocks in generated_blocks(notes, index_text).items():
+    for rel, blocks in generated_blocks(notes, load_harness_pages()).items():
         text = (ROOT / rel).read_text(encoding="utf-8")
         for name, content in blocks.items():
             text = replace_block(text, name, content)
@@ -287,7 +346,7 @@ def check_notes(notes, r, paths):
         if not KEBAB_RE.match(n.name):
             r.error(n.rel, "file name must be lowercase kebab-case (see .rule/writing.md).")
         if not n.has_frontmatter:
-            r.error(n.rel, "missing frontmatter; copy the fields from the matching file in _templates/.")
+            r.error(n.rel, "missing frontmatter; copy the fields from the matching file in vault/templates/.")
             continue
         m = n.meta
 
@@ -295,11 +354,11 @@ def check_notes(notes, r, paths):
             required = SOURCE_FIELDS if n.kind == "sources" else CONCEPT_FIELDS
             for f in required:
                 if f not in m:
-                    r.error(n.rel, "missing frontmatter field '{}'; see _templates/{}.md.".format(f, n.kind[:-1]))
+                    r.error(n.rel, "missing frontmatter field '{}'; see vault/templates/{}.md.".format(f, n.kind[:-1]))
             harness = m.get("harness", [])
             for h in harness:
                 if h not in paths:
-                    r.error(n.rel, "harness '{}' is not a path in INDEX.md「Harness 谱系」({}). "
+                    r.error(n.rel, "harness '{}' is not a harness path ({}); each path is a page in vault/harness/. "
                                    "Use an existing path, or propose a new one to the user (see .rule/harness.md)."
                             .format(h, ", ".join(paths)))
 
@@ -320,7 +379,7 @@ def check_notes(notes, r, paths):
             if m.get("status") not in STATUSES:
                 r.error(n.rel, "status must be one of {}.".format(" | ".join(STATUSES)))
             if not m.get("harness"):
-                r.error(n.rel, "harness must not be empty for a concept card; use a path from INDEX.md.")
+                r.error(n.rel, "harness must not be empty for a concept card; use a page name from vault/harness/.")
             for f in ("created", "updated"):
                 if f in m and not DATE_RE.match(m[f]):
                     r.error(n.rel, "{} must be YYYY-MM-DD.".format(f))
@@ -339,7 +398,9 @@ def check_notes(notes, r, paths):
 
 
 def check_links(r):
-    existing = {p.stem for p in ROOT.rglob("*.md") if ".git" not in p.parts}
+    files = list(VAULT.rglob("*.md"))
+    # [[name]] and path-style [[folder/name]] are both valid link targets.
+    existing = {p.stem for p in files} | {p.relative_to(VAULT).with_suffix("").as_posix() for p in files}
     merged = {}
     for n in load_notes():
         for old in n.meta.get("merged_from", []):
@@ -356,21 +417,30 @@ def check_links(r):
                 r.error(rel, "broken wikilink [[{}]]; create the note or fix the name.".format(target))
 
 
-def check_index(notes, r):
-    text = (ROOT / "INDEX.md").read_text(encoding="utf-8")
-    harness_map = index_section(text, "Harness 谱系")
-    listed = {link_target(m) for m in WIKILINK_RE.findall(harness_map)}
+def check_harness_pages(notes, pages, r):
+    for name, page in pages.items():
+        if not KEBAB_RE.match(name):
+            r.error(page.rel, "harness page names must be lowercase kebab-case, e.g. coding.md.")
+        for f in HARNESS_FIELDS:
+            if f not in page.meta:
+                r.error(page.rel, "missing frontmatter field '{}'; see .rule/harness.md.".format(f))
+        if "## 谱系" not in page.body:
+            r.error(page.rel, "missing the「## 谱系」section, the hand-curated map of this path.")
     for n in notes:
-        if n.kind in ("sources", "concepts") and n.name not in listed:
-            r.error("INDEX.md", "[[{}]] is missing from「Harness 谱系」; add it under its harness path "
-                                "(this map is curated by hand).".format(n.name))
+        if n.kind not in ("sources", "concepts"):
+            continue
+        for h in n.meta.get("harness", []):
+            if h in pages and n.name not in lineage(pages[h]):
+                r.error(pages[h].rel, "[[{}]] is missing from「谱系」; add it where it fits in this path "
+                                      "(this section is curated by hand, see .rule/harness.md).".format(n.name))
 
 
 def check_generated(notes, r):
     try:
         rendered = render(notes)
     except KeyError as e:
-        r.error("INDEX.md / README.md", "generated block markers for '{}' are missing.".format(e.args[0]))
+        r.error("generated blocks", "markers for '{}' are missing; restore <!-- mew:{}:start --> and "
+                                    "<!-- mew:{}:end --> (see .rule/tooling.md).".format(*[e.args[0]] * 3))
         return
     for rel, text in rendered.items():
         if (ROOT / rel).read_text(encoding="utf-8") != text:
@@ -379,11 +449,11 @@ def check_generated(notes, r):
 
 def cmd_check():
     notes = load_notes()
-    index_text = (ROOT / "INDEX.md").read_text(encoding="utf-8")
+    pages = load_harness_pages()
     r = Report()
-    check_notes(notes, r, harness_paths(index_text))
+    check_notes(notes, r, list(pages))
     check_links(r)
-    check_index(notes, r)
+    check_harness_pages(notes, pages, r)
     check_generated(notes, r)
     for w in r.warnings:
         print("warning: " + w)

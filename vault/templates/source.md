@@ -7,7 +7,7 @@ date: YYYY-MM-DD        # 演讲或发表日期
 ingested: YYYY-MM-DD
 transcript: 转录稿链接（如有）
 reliability: 原文 | 官方转录 | 机器转录 | 二手摘要
-harness: []             # 所属 harness 路径，取值见 INDEX.md「Harness 谱系」，如 [coding]
+harness: []             # 所属 harness 路径，取值为 vault/harness/ 下的路径页文件名，如 [coding]
 tags: []
 ---
 

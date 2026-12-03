@@ -1,6 +1,9 @@
-# principles/
+---
+title: 原则
+description: 我自己的工程原则
+---
 
-**我自己的**工程原则。每条原则都来自概念卡和实验证据，按 `_templates/principle.md` 撰写。
+**我自己的**工程原则。每条原则都来自概念卡和实验证据，按 `templates/principle.md` 撰写。
 
 规则：
 - 只由我本人撰写或确认，agent 只能提议。

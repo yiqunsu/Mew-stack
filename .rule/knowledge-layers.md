@@ -40,5 +40,5 @@
 2. **合并内容**：保留更上层的卡（或新建一张上层卡）。每张旧卡变成「展开」下的一个编号小节；例子、各家视角、背景补充、实验想法全部合并，不删减。
 3. **保留名字**：被融合卡的中英文名加入 `aliases`，文件名加入 `merged_from`。
 4. **删除旧文件**，并把全库指向旧卡的双链改成新卡，去掉因此产生的重复链接。
-5. **同步**：更新 INDEX.md「Harness 谱系」和相关 source 笔记的「提到的概念 → 卡片」，然后运行 `python3 scripts/mew.py build`。
+5. **同步**：更新对应路径页（`vault/harness/`）的「谱系」和相关 source 笔记的「提到的概念 → 卡片」，然后运行 `python3 scripts/mew.py build`。
 6. **检查**：运行 `python3 scripts/mew.py check`。它会找出坏链、仍指向旧卡的链接，以及 `merged_from` 中没删掉的旧文件。

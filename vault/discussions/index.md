@@ -1,4 +1,7 @@
-# discussions/
+---
+title: 讨论
+description: 不同取向的比较与选择
+---
 
 用来讨论的地方。很多方法论没有绝对的对错，不同的人在不同场景下会走不同的路。这里记录这些不同的取向，以及我最终的选择和理由。
 
@@ -9,5 +12,5 @@
 
 规则：
 - 只在我想讨论某个话题时才新建，agent 不会主动创建。
-- 按 `_templates/discussion.md` 撰写，文件名为 `短主题.md`，例如 `how-much-to-comment.md`。
+- 按 `templates/discussion.md` 撰写，文件名为 `短主题.md`，例如 `how-much-to-comment.md`。
 - 讨论的目的是做出**适合自己的选择**，不是判定谁对谁错。

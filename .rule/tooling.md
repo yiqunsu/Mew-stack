@@ -8,8 +8,8 @@
 
 | 命令 | 作用 | 何时运行 |
 |---|---|---|
-| `python3 scripts/mew.py build` | 重新生成自动区块：INDEX.md 的来源表和概念表、README.md 的徽章和知识快照 | 新增或修改了 source、concept、CHANGELOG 之后 |
-| `python3 scripts/mew.py check` | 检查 frontmatter、harness 取值、双链、融合残留、Harness 谱系是否完整、自动区块是否最新 | `build` 之后、提交之前 |
+| `python3 scripts/mew.py build` | 重新生成自动区块：来源表和概念表（`vault/sources/index.md`、`vault/concepts/index.md`）、路径总览和各路径页的内容列表（`vault/harness/`）、README.md 的徽章和知识快照 | 新增或修改了 source、concept、harness 页或 CHANGELOG 之后 |
+| `python3 scripts/mew.py check` | 检查 frontmatter、harness 取值、双链、融合残留、各路径页「谱系」是否完整、自动区块是否最新 | `build` 之后、提交之前 |
 | `python3 scripts/mew.py lint-commits <range>` | 按 [git.md](git.md) 检查一段提交的 message | 推送之前，例如 `origin/main..HEAD` |
 | `python3 scripts/mew.py lint-msg <file>` | 检查单条 commit message | 由 commit-msg hook 调用 |
 
@@ -17,7 +17,8 @@
 
 ## 自动区块
 - 文件中 `<!-- mew:名称:start -->` 和 `<!-- mew:名称:end -->` 之间的内容由 `build` 生成，**不要手改**，改了也会被覆盖，`check` 也会报错。
-- INDEX.md 的「Harness 谱系」**不是**自动区块，由人工维护：每个来源和概念都必须出现在对应路径下，`check` 会检查这一点。
+- 各路径页（`vault/harness/<路径>.md`）的「## 谱系」一节**不是**自动区块，由人工维护：路径下的每个来源和概念卡都必须出现在这一节，`check` 会检查这一点。
+- 成熟度（路径总览）：概念卡 `candidate` 记 0、`tested` 记 1、`evergreen` 记 2，取平均后除以 2，不计 `rejected` 的卡。
 
 ## 报错处理
 - 每条报错都写明了修复方法，照做即可。

@@ -27,7 +27,7 @@ body:
     id: harness
     attributes:
       label: Harness path (if known)
-      description: An existing path from INDEX.md, such as coding. Leave blank if unsure.
+      description: An existing harness path (a page in vault/harness/), such as coding. Leave blank if unsure.
   - type: textarea
     id: focus
     attributes:

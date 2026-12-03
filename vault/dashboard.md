@@ -1,6 +1,6 @@
 # Dashboard
 
-> 在 Obsidian 中打开，并安装社区插件 **Dataview** 后，下面的查询会渲染成实时表格。在 GitHub 上只会显示查询代码；要看静态列表请看 [INDEX.md](INDEX.md)。
+> 在 Obsidian 中打开，并安装社区插件 **Dataview** 后，下面的查询会渲染成实时表格。在 GitHub 上只会显示查询代码；网站上不发布本页，静态列表见 [来源](sources/index.md) 和 [概念](concepts/index.md)。
 
 ## 待处理：候选卡
 
@@ -45,7 +45,7 @@ LIMIT 10
 ```dataview
 TABLE WITHOUT ID file.link AS "实验", concepts AS "概念", status AS "状态", result AS "结果"
 FROM "experiments"
-WHERE file.name != "README"
+WHERE file.name != "index"
 SORT started DESC
 ```
 

@@ -59,7 +59,7 @@ Mew-stack 从各路高手那里吸收 Agent Harness 方法论，整理成一个*
 
 这里的 **Harness** 取广义：包裹在模型外面、决定它能做什么、怎么做、做得好不好的一切东西，包括上下文与提示、工具、约束与护栏、验证手段、记忆、编排方式等。
 
-不同的 harness 走不同的路径。每一条路径就是 Mew 身上的一种"基因"，完整的谱系见 [INDEX.md](INDEX.md)。
+不同的 harness 走不同的路径。每一条路径就是 Mew 身上的一种"基因"，完整的谱系见 [vault/harness/](vault/harness/index.md)。
 
 | 基因（harness 路径） | 关注的问题 |
 |---|---|
@@ -107,7 +107,7 @@ flowchart LR
 
 - [Claude Code](https://claude.com/claude-code)：运行 `/ingest` 等 skill
 - Python 3.9+：运行 `scripts/mew.py`，只用标准库，不需要安装依赖
-- [Obsidian](https://obsidian.md/)（可选）：浏览双链和图谱；安装 Dataview 插件后可以使用 [DASHBOARD.md](DASHBOARD.md)
+- [Obsidian](https://obsidian.md/)（可选）：打开 `vault/` 文件夹，浏览双链和图谱；安装 Dataview 插件后可以使用 `vault/dashboard.md`
 
 **摄入第一份素材**
 
@@ -149,32 +149,33 @@ sh scripts/install-hooks.sh
 <!-- mew:snapshot:start -->
 | Harness 路径 | 来源 | 概念 |
 |---|---|---|
-| `coding` | 1 | 6 |
-| `general` | 0 | 0 |
+| [`coding`](vault/harness/coding.md) | 1 | 6 |
+| [`general`](vault/harness/general.md) | 0 | 0 |
 
 概念卡状态：`candidate` 6 · `tested` 0 · `evergreen` 0 · `rejected` 0
 <!-- mew:snapshot:end -->
 
-完整的来源和概念列表见 [INDEX.md](INDEX.md)。
+完整的列表见 [来源](vault/sources/index.md) 和 [概念](vault/concepts/index.md)。
 
 ## 项目结构
 
 ```text
 Mew-stack/
-├── sources/        来源笔记：一个演讲或文章一份
-├── concepts/       概念层：不断吸收和融合的上层概念卡
-├── principles/     个人原则：只由人撰写
-├── experiments/    实验记录
-├── discussions/    不同取向的讨论与选择
-├── stack/          可执行资产：skills、lint 规则、项目模板
-├── _templates/     各类笔记的模板
-├── scripts/        mew CLI 与 git hooks
-├── assets/         图片资源
-├── INDEX.md        总索引（Harness 谱系由人维护，表格自动生成）
-├── DASHBOARD.md    Obsidian 仪表盘（需要 Dataview 插件）
-├── CLAUDE.md       agent 的红线与规则地图
-├── .rule/          各项规则的详细说明，agent 按需阅读
-└── .claude/skills/ 知识库自身的 skills，例如 /ingest
+├── vault/              全部知识：Obsidian 打开这里，网站只发布这里
+│   ├── harness/        各条 harness 路径的主页（谱系由人维护）
+│   ├── sources/        来源笔记：一个演讲或文章一份
+│   ├── concepts/       概念层：不断吸收和融合的上层概念卡
+│   ├── principles/     个人原则：只由人撰写
+│   ├── experiments/    实验记录
+│   ├── discussions/    不同取向的讨论与选择
+│   ├── stack/          可执行资产：skills、lint 规则、项目模板
+│   ├── templates/      各类笔记的模板（不发布）
+│   └── dashboard.md    Obsidian 仪表盘，需要 Dataview 插件（不发布）
+├── scripts/            mew CLI 与 git hooks
+├── assets/             图片资源
+├── CLAUDE.md           agent 的红线与规则地图
+├── .rule/              各项规则的详细说明，agent 按需阅读
+└── .claude/skills/     知识库自身的 skills，例如 /ingest
 ```
 
 ## 路线图

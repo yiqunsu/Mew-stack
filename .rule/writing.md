@@ -18,5 +18,5 @@
 - discussions：`短主题.md`，例如 `how-much-to-comment.md`。
 
 ## Frontmatter
-- 每个文件都要有 frontmatter，字段以 `_templates/` 中对应的模板为准：`source.md`、`concept.md`、`principle.md`、`experiment.md`、`discussion.md`。
+- 每个文件都要有 frontmatter，字段以 `vault/templates/` 中对应的模板为准：`source.md`、`concept.md`、`principle.md`、`experiment.md`、`discussion.md`。
 - 修改已有文件时，同步更新 `updated` 日期（如果模板有这个字段）。

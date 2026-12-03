@@ -16,8 +16,18 @@ changes bump MINOR instead of MAJOR. 1.0.0 marks a stable structure.
 ### Added
 - Licenses: CC BY 4.0 for the notes (`LICENSE`) and MIT for the code (`scripts/LICENSE`),
   with a license badge in the README
+- A page for each harness path (`vault/harness/`): a hand-curated lineage plus
+  generated lists of its sources and concept cards
 
 ### Changed
+- All knowledge moved into `vault/`, which is both the Obsidian vault and the
+  website's content; tools, rules and configuration stay at the repository root
+- INDEX.md split into the home page, the harness path pages, and generated
+  `index.md` pages for sources and concepts
+- Folder guides renamed from `README.md` to `index.md`, and `_templates/` to
+  `vault/templates/`
+- `mew check` reads harness paths from `vault/harness/` and checks that each
+  path page's lineage lists all of its sources and concept cards
 - Before 1.0.0, incompatible structure changes bump MINOR instead of MAJOR
 - CI uses `actions/checkout@v7` and `actions/setup-python@v7`, which run on Node.js 24
 
