@@ -23,6 +23,6 @@
 | [.rule/knowledge-layers.md](.rule/knowledge-layers.md) | 写 source、改概念卡、融合卡片，或处理 principles / experiments / discussions | 吸收不评判、各层职责、卡片状态、融合流程 |
 | [.rule/harness.md](.rule/harness.md) | 摄入新来源，或填写 `harness` 字段 | harness 的定义、取值、提议新路径 |
 | [.rule/citations.md](.rule/citations.md) | 抓取外部内容、写 source，或补充背景知识 | 引用长度、可靠性标注、背景补充 |
-| [.rule/git.md](.rule/git.md) | 写 commit message、开 PR、写 issue 之前 | 英文 commit 格式、原子提交、PR 与 issue |
+| [.rule/git.md](.rule/git.md) | 写 commit message、开 PR、写 issue 之前 | 英文 commit 格式、原子提交、PR 与 issue、更新日志 |
 
 新增规则时：始终生效的一句话写进「红线」，细节写进 `.rule/` 下的文件，并在地图中登记"何时读"。

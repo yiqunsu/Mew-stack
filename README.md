@@ -1,57 +1,161 @@
-# Mew-stack
+<p align="center">
+  <img src="assets/banner.svg" alt="Mew-stack" width="100%">
+</p>
 
-> 梦幻（Mew）是宝可梦的先祖，体内带有所有宝可梦的基因。
-> Mew-stack 想做同样的事：从各路高手那里**摄取一切有价值的 Agent Harness 方法论**，经过实践验证，最终融合成一套属于自己的框架。
+<p align="center">
+  <b>一个由 agent 维护、由人做决策的 Agent Harness 知识库</b><br>
+  <sub>An agent-maintained, human-curated knowledge base of agent harness methodologies.</sub>
+</p>
 
-## 什么是这里说的 Harness
+<p align="center">
+<img alt="version" src="https://img.shields.io/badge/version-0.2.0-ff8fb1">
+<img alt="sources" src="https://img.shields.io/badge/sources-1-b48ead">
+<img alt="concepts" src="https://img.shields.io/badge/concepts-6-b48ead">
+<img alt="harness paths" src="https://img.shields.io/badge/harness_paths-2-b48ead">
+<img alt="last commit" src="https://img.shields.io/github/last-commit/yiqunsu/Mew-stack?color=6c757d">
+</p>
+
+<p align="center">
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#架构">架构</a> ·
+  <a href="#知识快照">知识快照</a> ·
+  <a href="#路线图">路线图</a> ·
+  <a href="CHANGELOG.md">更新日志</a>
+</p>
+
+---
+
+## 目录
+
+- [这是什么](#这是什么)
+- [名字的由来](#名字的由来)
+- [什么是 Harness](#什么是-harness)
+- [架构](#架构)
+- [工作流](#工作流)
+- [快速开始](#快速开始)
+- [知识快照](#知识快照)
+- [项目结构](#项目结构)
+- [路线图](#路线图)
+- [许可证](#许可证)
+
+## 这是什么
+
+Mew-stack 从各路高手那里吸收 Agent Harness 方法论，整理成一个**不断生长的概念层**，经过实践验证后，最终沉淀成**可执行的** skills、规则和模板。
+
+- **agent 负责维护**：摄入来源、整理概念卡、生成索引、运行检查。
+- **人负责决策**：哪些概念值得实验、哪些原则值得采纳、卡片如何融合。
+
+## 名字的由来
+
+梦幻（Mew）是宝可梦的先祖，体内带有所有宝可梦的基因。Mew-stack 想做同样的事：**摄取一切有价值的 Agent Harness 方法论**，最终融合成一套属于自己的框架（stack）。
+
+## 什么是 Harness
 
 这里的 **Harness** 取广义：包裹在模型外面、决定它能做什么、怎么做、做得好不好的一切东西，包括上下文与提示、工具、约束与护栏、验证手段、记忆、编排方式等。
 
-不同的 harness 走的路径不同，解决的问题也不同。每一条路径就是 Mew 身上的一种"基因"：
+不同的 harness 走不同的路径。每一条路径就是 Mew 身上的一种"基因"，完整的谱系见 [INDEX.md](INDEX.md)。
 
-| 基因（harness 路径） | 关注的问题 | 已摄入来源 |
+| 基因（harness 路径） | 关注的问题 |
+|---|---|
+| `coding`：软件工程 harness | 如何让 agent 写出可信的代码，并逐步走向软件工厂 |
+| ……（随着摄入不断新增） | |
+
+## 架构
+
+知识按约束力从弱到强分为四层。只停在概念层的知识是"听说过"，进入可执行层才算"拥有"。
+
+```mermaid
+flowchart LR
+    S["④ 来源<br/>sources/<br/>原作者说了什么"] --> C["③ 概念层<br/>concepts/<br/>不断吸收、融合"]
+    C --> P["② 个人原则<br/>principles/<br/>我的判断与取舍"]
+    P --> X["① 可执行资产<br/>stack/<br/>skills · 规则 · 模板"]
+    C -. 讨论不同取向 .-> D["discussions/"]
+    C -. 在真实项目里验证 .-> E["experiments/"]
+    E -. 证据 .-> P
+```
+
+**吸收，不评判**：很多方法论没有绝对的对错。来源和概念层只如实记录各家的说法；讨论和取舍放在 `discussions/`。
+
+## 工作流
+
+```mermaid
+flowchart LR
+    A["捕获<br/>/ingest 链接"] --> B["提炼<br/>读卡、改写、融合"]
+    B --> V["验证<br/>做实验"]
+    V --> F["固化<br/>原则 → stack/"]
+```
+
+| 阶段 | 做什么 | 卡片状态 |
 |---|---|---|
-| `coding`：软件工程 harness | 如何让 agent 写出可信的代码，并走向软件工厂（software factory） | [[2026-11-11-lauren-tan-all-code-is-slop]] |
-| ……（随着摄入不断新增） | | |
+| 捕获 | `/ingest <链接>` 生成来源笔记，把概念优先吸收进已有的卡 | `candidate` |
+| 提炼 | 用自己的话改写；相近的卡由 agent 提议融合，人确认 | `candidate` |
+| 验证 | 在真实项目里做实验，记录到 `experiments/` | `tested` |
+| 固化 | 结论写进 `principles/`，能自动化的做成 `stack/` 里的资产 | `evergreen` |
 
-路径的完整列表和对应概念见 [INDEX.md](INDEX.md) 中的「Harness 谱系」。新路径由 `/ingest` 在遇到时提议，由我确认后加入。
+任何阶段的卡片都可能被标为 `rejected`，即"在我这里不适用"，并写明原因。
 
-## 核心理念：知识的倒金字塔
+## 快速开始
 
-| 层级 | 目录 | 形态 | 约束力 |
-|---|---|---|---|
-| ④ 原始笔记 | `sources/` | 一个演讲或文章对应一份笔记，记录对方的主张 | 最弱 |
-| ③ 概念卡片 | `concepts/` | 上层的概念层，不断吸收新来源、融合相近概念，越长越丰满 | 能理解 |
-| ② 个人原则 | `principles/` | **我自己的**判断和取舍，必须附来源和实验证据 | 能指导决策 |
-| ① 可执行资产 | `stack/` | skill、lint 规则、项目模板 | 每次都会生效 |
+**需要的工具**
 
-只停在 ③ 的知识是"听说过"；进入 ① 才算"拥有"。`stack/` 就是 Mew-stack 最终要长成的东西。
+- [Claude Code](https://claude.com/claude-code)：运行 `/ingest` 等 skill
+- [Obsidian](https://obsidian.md/)（可选）：浏览双链和图谱
 
-**吸收，不评判**：很多方法论没有绝对的对错。`sources/` 和 `concepts/` 只如实吸收各家的说法；想讨论不同取向、做出自己的选择时，放到 `discussions/`。
+**摄入第一份素材**
 
-## 工作流：捕获 → 提炼 → 验证 → 固化
+```bash
+git clone https://github.com/yiqunsu/Mew-stack.git
+```
 
-1. **捕获**：`/ingest <链接>` 会生成 `sources/` 笔记，把概念优先吸收进已有的卡，只有新概念才新建候选卡（`status: candidate`），并标注 harness 路径。发现相近的卡时会提议融合。
-2. **提炼**：读卡片，用自己的话改写，补上链接；想深入讨论的话题放进 `discussions/`。
-3. **验证**：在真实项目里做实验，记录到 `experiments/`。卡片状态改为 `tested`。
-4. **固化**：结论成立的写进 `principles/`，能自动化的做成 `stack/` 里的 skill、规则或模板。卡片状态改为 `evergreen`。
+```bash
+cd Mew-stack && claude
+```
 
-## 概念卡状态
+在 Claude Code 里输入：
 
-`candidate`（刚摄入）→ `tested`（做过实验）→ `evergreen`（已内化或固化）；任何阶段都可能变成 `rejected`（在我这里不适用，并写明原因）。
+```text
+/ingest https://example.com/some-talk-or-article
+```
 
-## 节奏
+**随手收藏**：在手机上看到好文章时，用 [Ingest request](../../issues/new?template=ingest-request.yml) 模板开一个 issue，之后让 agent 批量摄入。
 
-- 每次学习：`/ingest`，当天花 30 分钟以内读一遍候选卡
-- 每周：提炼 2–3 张卡，挑 1 个概念做实验
-- 每月：回顾 `principles/`，把成熟的原则固化进 `stack/`
-- 每季度：公开写一篇总结
+## 知识快照
 
-## 导航
+| Harness 路径 | 来源 | 概念 |
+|---|---|---|
+| `coding` | 1 | 6 |
+| `general` | 0 | 0 |
 
-- [INDEX.md](INDEX.md)：所有来源、概念和 Harness 谱系的总索引
-- [_templates/](_templates/)：笔记模板
-- [CLAUDE.md](CLAUDE.md)：agent 在本仓库工作时遵守的红线和规则地图
-- [.rule/](.rule/)：各项规则的详细说明，agent 按需阅读
+概念卡状态：`candidate` 6 · `tested` 0 · `evergreen` 0 · `rejected` 0
 
-用 Obsidian 打开本目录即可浏览 `[[双链]]`；它也是纯 Markdown，agent 可以直接读取。
+完整的来源和概念列表见 [INDEX.md](INDEX.md)。
+
+## 项目结构
+
+```text
+Mew-stack/
+├── sources/        来源笔记：一个演讲或文章一份
+├── concepts/       概念层：不断吸收和融合的上层概念卡
+├── principles/     个人原则：只由人撰写
+├── experiments/    实验记录
+├── discussions/    不同取向的讨论与选择
+├── stack/          可执行资产：skills、lint 规则、项目模板
+├── _templates/     各类笔记的模板
+├── assets/         图片资源
+├── INDEX.md        总索引
+├── CLAUDE.md       agent 的红线与规则地图
+├── .rule/          各项规则的详细说明，agent 按需阅读
+└── .claude/skills/ 知识库自身的 skills，例如 /ingest
+```
+
+## 路线图
+
+- [x] **v0.1**：知识金字塔、`/ingest`、第一份来源
+- [x] **v0.2**：README、更新日志、版本发布、issue 与 PR 模板
+- [ ] **v0.3**：`mew` CLI、CI 检查、自动生成索引、Obsidian 仪表盘
+- [ ] **v0.4**：用 Quartz 发布可浏览的网站
+- [ ] **以后**：有真实需求时，再考虑可操作的界面
+
+## 许可证
+
+尚未选择许可证。在选定之前，本仓库内容保留所有权利。
