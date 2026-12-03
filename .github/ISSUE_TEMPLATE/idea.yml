@@ -1,0 +1,29 @@
+name: Idea
+description: Propose a change to the knowledge base, its rules or its tooling.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Concepts (merge, split, restructure)
+        - Rules (.rule/, CLAUDE.md)
+        - Tooling (mew CLI, CI, skills)
+        - Presentation (README, dashboard, site)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard, missing or confusing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change?

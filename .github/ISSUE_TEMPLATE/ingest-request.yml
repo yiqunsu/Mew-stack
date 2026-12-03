@@ -1,0 +1,35 @@
+name: Ingest request
+description: Save a talk, article, paper or repo for an agent to ingest later.
+title: "Ingest: "
+labels: ["ingest"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: URL of the talk, article, paper or repository.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - talk
+        - article
+        - paper
+        - repo
+        - thread
+    validations:
+      required: true
+  - type: input
+    id: harness
+    attributes:
+      label: Harness path (if known)
+      description: An existing path from INDEX.md, such as coding. Leave blank if unsure.
+  - type: textarea
+    id: focus
+    attributes:
+      label: Why it is worth ingesting
+      description: What caught your attention, or what the agent should focus on.
