@@ -40,11 +40,7 @@ GrokBot 中 agent 用 `setTimeout`、`requestAnimationFrame`、`requestIdleCallb
 ## 相关的既有思想
 背景补充：
 - Robert C. Martin《Clean Code》："注释是代码表达失败的补偿"。
-- 反面观点：John Ousterhout《A Philosophy of Software Design》认为注释对描述**接口和设计意图**很重要。两者的矛盾值得思考。
-
-## 我的疑问
-- 剩下那 1% 的注释是什么？"为什么这样设计"这类信息应该放在哪里：ADR、commit message，还是代码里？
-- 可以用 lint 规则禁止注释吗？如何允许例外（如 JSDoc）？
+- John Ousterhout《A Philosophy of Software Design》强调注释在描述**接口和设计意图**上的价值，是另一种取向。
 
 ## 实验想法
 - [ ] 在 agent 最近生成的 20 个 PR 中统计注释，把每条注释分类为"解释意图 / 辩护 hack / 重复代码"，看看比例。

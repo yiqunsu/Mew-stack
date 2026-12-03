@@ -41,9 +41,6 @@ stateDiagram-v2
 - David Harel, *Statecharts: A Visual Formalism for Complex Systems*（1987）。
 - JS 生态的 **XState** 可以直接用 statecharts 编写可执行逻辑并可视化。
 
-## 我的疑问
-- 是让代码本身就用状态机写（XState），还是只在 review 时从代码中提取状态图？
-
 ## 实验想法
 - [ ] 挑项目里一个复杂组件，让 agent 提取出 mermaid 状态图，检查有没有遗漏的状态或转移。
 - [ ] 读 poteto/plugins 中相关的 skill，看她是怎么写的。

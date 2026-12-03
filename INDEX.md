@@ -40,6 +40,10 @@ Mew-stack 收集的各条 harness 路径。新增路径需要用户确认。
 | [[cheap-rigor]] 严谨变便宜 | candidate | 1 | economics |
 | [[inner-loop-before-outer-loop]] 先修内循环，再造外循环 | candidate | 1 | automation |
 
+## 讨论
+
+（暂无，见 `discussions/README.md`）
+
 ## 原则
 
 （暂无，见 `principles/README.md`）

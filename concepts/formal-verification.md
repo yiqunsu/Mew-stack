@@ -41,8 +41,5 @@ NoResurrection == \A n \in Notifs : read[n] => [](read[n])
 - AWS 在 2014 年前后公开分享过用 TLA+ 发现 DynamoDB、S3 等系统设计 bug 的经验。
 - 入门资源：Hillel Wayne 的 *Learn TLA+*（learntla.com）、*Functional Programming in Lean*。
 
-## 我的疑问
-- 规格与实现之间的落差怎么弥合？能让 agent 同时维护规格和实现，并检查两者一致吗？
-
 ## 实验想法
 - [ ] 学完 learntla.com 的入门部分，为自己项目里一个有并发的小模块写一个 TLA+ 规格并跑 TLC。

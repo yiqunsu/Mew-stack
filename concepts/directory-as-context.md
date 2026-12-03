@@ -46,8 +46,5 @@ GrokBot 中有 `electron-vendor`、`electron-main` 等顶层目录，用依赖�
 - **Clean Architecture / Hexagonal Architecture** 的依赖规则（内层不依赖外层）。
 - **ArchUnit**（Java）：用测试来断言架构约束。
 
-## 我的疑问
-- 目录应该按运行环境、业务领域还是层级划分？三者冲突时以什么为主？
-
 ## 实验想法
 - [ ] 给一个现有项目加上 dependency-cruiser，先只写 1–2 条规则，看看已有多少违规。

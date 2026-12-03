@@ -42,8 +42,5 @@ Feature map 对用户可见的功能做快照，提供共享词汇。
 - **DDD 的通用语言（Ubiquitous Language）**：团队与代码使用同一套领域词汇。
 - **视觉回归测试**（如 Storybook + Chromatic）：用截图快照发现 UI 回归。
 
-## 我的疑问
-- 功能地图由谁维护？能否让 agent 在每次改动功能时自动更新它，并让 CI 检查是否同步？
-
 ## 实验想法
 - [ ] 给一个小项目手写 10 条 feature map，之后给 agent 下任务时只用 feature ID 指代功能，看沟通效率是否提升。

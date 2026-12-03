@@ -39,8 +39,5 @@ app-verify screenshot --out artifacts/chat.png
 - 学术上的 "runtime verification" 特指在运行时检查执行轨迹是否满足形式化性质，含义比这里更窄。
 - Playwright MCP、Chrome DevTools MCP 等现成工具也能提供类似能力。
 
-## 我的疑问
-- 自研 CLI 与直接给 agent 一个 Playwright MCP，各自的取舍是什么？
-
 ## 实验想法
 - [ ] 为一个 Web 项目写一个最小的 verify 脚本（启动、打开页面、截图），在 CLAUDE.md 里要求 agent 改完 UI 后必须运行它。

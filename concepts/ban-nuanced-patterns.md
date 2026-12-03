@@ -48,8 +48,5 @@ rules: {
 - React 官方文档 *You Might Not Need an Effect*，列举了 effect 的大量误用场景。
 - **Make illegal states unrepresentable**（Yaron Minsky）、**Pit of Success**（Rico Mariani）。
 
-## 我的疑问
-- 封装 API 本身也需要维护；禁掉的东西多了，会不会让人类开发者难以接受？
-
 ## 实验想法
 - [ ] 在一个 React 项目中统计 `useEffect` 的数量，按 React 文档的分类给每处打标签（是否属于误用），估算误用率。

@@ -44,8 +44,5 @@ test('sort is ordered and preserves length', () => {
 - 起源于 Haskell 的 **QuickCheck**（Koen Claessen & John Hughes，2000）。
 - 各语言实现：fast-check（JS/TS）、Hypothesis（Python）、proptest（Rust）。
 
-## 我的疑问
-- 怎么为业务逻辑想出好的"性质"？常见套路有往返性（encode/decode）、不变量、与简单参考实现对比（oracle）。
-
 ## 实验想法
 - [ ] 找项目里一个纯函数（解析、序列化、排序），用 fast-check 或 Hypothesis 写 3 条性质，看能否发现新 bug。

@@ -107,8 +107,3 @@ tags: [agentic-engineering, guardrails, verification, code-quality]
 - 工具/技术：React、Electron、Next.js、VS Code、Cursor（cloud agents）、Chrome DevTools Protocol、TLA+、Lean、agents.md、Bombadil（转录不确定）
 - 她的项目：GrokBot（闭源）、Dune（内部框架，未公开）、pstack / [poteto/plugins](https://www.skills.sh/poteto/plugins)、[Noodle](https://github.com/poteto/noodle)（MIT，agent 编排）
 
-## 我的疑问 / 想法
-- 3,000 个 PR/月是她个人的数字，11,000 是团队的；这个产量下"人类不再深度 review"的边界在哪里？
-- 禁止 99% 的注释：那剩下的 1% 是什么？业务上的"为什么"放在哪里（commit message？ADR？）
-- "token 大多花在文档上"和她反对 prose 规则的立场是否矛盾？需要看视频原声确认。
-- 去读 poteto/plugins 里的 `principle-*` 系列 skill，作为本笔记的补充来源。
