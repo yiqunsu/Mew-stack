@@ -68,7 +68,7 @@ Mew-stack 从各路高手那里吸收 Agent Harness 方法论，整理成一个*
 
 ## 架构
 
-知识按约束力从弱到强分为四层。只停在概念层的知识是"听说过"，进入可执行层才算"拥有"。
+知识按约束力从弱到强分为四层，都放在 `vault/` 里。只停在概念层的知识是"听说过"，进入可执行层才算"拥有"。
 
 ```mermaid
 flowchart LR
@@ -193,7 +193,7 @@ Mew-stack/
 
 内容和代码分开授权：
 
-- **笔记内容**（sources、concepts、principles 等 Markdown 文件）采用 [CC BY 4.0](LICENSE)：可以自由引用、转载和改编，注明出处即可。
+- **笔记内容**（`vault/` 里的全部 Markdown 文件）采用 [CC BY 4.0](LICENSE)：可以自由引用、转载和改编，注明出处即可。
 - **代码**（`scripts/` 下的 mew CLI 与 git hooks）采用 [MIT](scripts/LICENSE)。
 
 来源笔记中引用的原文、演讲内容等，版权归原作者所有，不在上述授权范围内。
