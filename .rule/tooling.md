@@ -29,7 +29,7 @@
 - 运行 `sh scripts/install-hooks.sh` 可以在本地安装同样的检查：提交前运行 `check`，写完 commit message 后运行 `lint-msg`。
 
 ## 网站
-- 网站用 [Quartz](https://quartz.jzhao.xyz) 从 `vault/` 生成。（发布流程将在网站上线时加入。）
+- 网站用 [Quartz](https://quartz.jzhao.xyz) 从 `vault/` 生成，每次推送到 `main` 由 `.github/workflows/deploy.yml` 构建并发布到 GitHub Pages：https://yiqunsu.github.io/Mew-stack/
 - 站点设置在根目录的 `quartz.config.yaml`（只写和 Quartz 默认值不同的部分），样式在 `quartz/styles/custom.scss`，图标在 `quartz/static/`。
 - `vault/templates/`、`vault/dashboard.md` 不发布，见 `quartz.config.yaml` 的 `ignorePatterns`。
 - 首页仪表盘的 HTML 由 `mew build` 生成，样式类名以 `mew-` 开头，改样式时两边要对应。

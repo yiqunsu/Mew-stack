@@ -16,8 +16,9 @@ changes bump MINOR instead of MAJOR. 1.0.0 marks a stable structure.
 ### Added
 - Licenses: CC BY 4.0 for the notes (`LICENSE`) and MIT for the code (`scripts/LICENSE`),
   with a license badge in the README
-- Quartz site configuration for building a website from `vault/`, with Mew-stack
-  colours, icon and styles
+- Website at https://yiqunsu.github.io/Mew-stack/, built with Quartz from `vault/`
+  and deployed to GitHub Pages on every push to `main`, with Mew-stack colours,
+  icon and styles
 - Home page with a generated knowledge dashboard: counts, card statuses, overall
   maturity and a card for each harness path
 - A page for each harness path (`vault/harness/`): a hand-curated lineage plus

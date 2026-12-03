@@ -21,6 +21,7 @@
 <!-- mew:badges:end -->
 
 <p align="center">
+  <a href="https://yiqunsu.github.io/Mew-stack/"><b>在线阅读</b></a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#架构">架构</a> ·
   <a href="#知识快照">知识快照</a> ·
@@ -59,7 +60,7 @@ Mew-stack 从各路高手那里吸收 Agent Harness 方法论，整理成一个*
 
 这里的 **Harness** 取广义：包裹在模型外面、决定它能做什么、怎么做、做得好不好的一切东西，包括上下文与提示、工具、约束与护栏、验证手段、记忆、编排方式等。
 
-不同的 harness 走不同的路径。每一条路径就是 Mew 身上的一种"基因"，完整的谱系见 [vault/harness/](vault/harness/index.md)。
+不同的 harness 走不同的路径。每一条路径就是 Mew 身上的一种"基因"，完整的谱系见[网站上的 Harness 谱系](https://yiqunsu.github.io/Mew-stack/harness/)。
 
 | 基因（harness 路径） | 关注的问题 |
 |---|---|
@@ -155,7 +156,7 @@ sh scripts/install-hooks.sh
 概念卡状态：`candidate` 6 · `tested` 0 · `evergreen` 0 · `rejected` 0
 <!-- mew:snapshot:end -->
 
-完整的列表见 [来源](vault/sources/index.md) 和 [概念](vault/concepts/index.md)。
+完整的列表见[网站](https://yiqunsu.github.io/Mew-stack/)，或仓库里的 [来源](vault/sources/index.md) 和 [概念](vault/concepts/index.md)。
 
 ## 项目结构
 
