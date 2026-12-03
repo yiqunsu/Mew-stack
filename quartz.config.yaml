@@ -36,6 +36,9 @@ configuration:
         highlight: rgba(167, 123, 240, 0.16)
         textHighlight: "#a77bf055"
 plugins:
+  - source: "@quartz-community/explorer"
+    options:
+      title: 目录
   - source: "@quartz-community/note-properties"
     options:
       hidePropertiesView: true

@@ -32,6 +32,9 @@ changes bump MINOR instead of MAJOR. 1.0.0 marks a stable structure.
   `vault/templates/`
 - `mew check` reads harness paths from `vault/harness/` and checks that each
   path page's lineage lists all of its sources and concept cards
+- Sidebar explorer ordered like the knowledge pyramid, with an icon for each
+  section, larger section titles than page titles, and the current page shown
+  as a highlighted pill
 - Body wikilinks show the page's Chinese title instead of its file name, and
   pages no longer repeat their title as a `#` heading; `mew check` enforces both
 - Before 1.0.0, incompatible structure changes bump MINOR instead of MAJOR

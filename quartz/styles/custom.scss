@@ -150,3 +150,137 @@ a.mew-card.internal {
   .mew-hero { flex-direction: column-reverse; align-items: flex-start; }
   .mew-headline { font-size: 1.3rem; }
 }
+
+// ------------------------------------------------------------ sidebar explorer
+// Quartz builds the explorer in the browser; every folder row carries
+// data-path, which is what the selectors below hook into. Top-level folders
+// are sections with an icon and the largest text; pages inside them are
+// smaller, indented along a guide line, and the current page is a pill.
+
+$explorer-sections: (
+  // folder        order  colour     icon (24x24 stroke paths)
+  "harness":      (1, #a77bf0, "M6 3c0 4.5 12 4.5 12 9s-12 4.5-12 9M18 3c0 4.5-12 4.5-12 9s12 4.5 12 9M8.5 6.5h7M8.5 17.5h7"),
+  "sources":      (2, #e07ab7, "M4 19.5V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-1.5zM4 19.5A2 2 0 0 1 6 18h14"),
+  "concepts":     (3, #8a6cf0, "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"),
+  "principles":   (4, #c86fd8, "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"),
+  "experiments":  (5, #d9799d, "M9 3h6M10 3v6l-5 9.2A2 2 0 0 0 6.8 21h10.4a2 2 0 0 0 1.8-2.8L14 9V3M7.5 15h9"),
+  "discussions":  (6, #9d84e8, "M4 5h16v11H10l-5 4v-4H4z"),
+  "stack":        (7, #b77be0, "M12 3 3 8l9 5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"),
+);
+
+.explorer {
+  .title-button h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--gray);
+  }
+
+  ul.explorer-ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  // Top-level folders: section rows.
+  ul.explorer-ul > li.nav-folder {
+    order: 99;
+
+    > .folder-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 5px 8px 5px 6px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+
+      &::before {
+        content: "";
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        background: var(--mew-section-tint, var(--highlight));
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        width: 16px;
+        height: 16px;
+        background: var(--mew-section, var(--secondary));
+        -webkit-mask: var(--mew-section-icon) center / contain no-repeat;
+        mask: var(--mew-section-icon) center / contain no-repeat;
+      }
+
+      &:hover {
+        background: var(--highlight);
+      }
+
+      // The collapse chevron moves to the right edge.
+      > .folder-icon {
+        order: 2;
+        margin-left: auto;
+        color: var(--gray);
+        opacity: 0.7;
+      }
+
+      > div:not(.folder-icon) {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .folder-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+    }
+  }
+
+  @each $name, $section in $explorer-sections {
+    ul.explorer-ul > li.nav-folder:has(> .folder-container[data-path="#{$name}"]) {
+      order: nth($section, 1);
+      --mew-section: #{nth($section, 2)};
+      --mew-section-tint: #{rgba(nth($section, 2), 0.16)};
+      --mew-section-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='#{nth($section, 3)}'/></svg>");
+    }
+  }
+
+  // Pages inside a section: smaller, along a guide line.
+  .folder-outer > ul.content {
+    margin: 2px 0 6px 17px;
+    padding-left: 10px;
+    border-left: 1px solid var(--lightgray);
+  }
+
+  li.nav-file > a.nav-file-title {
+    display: block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--darkgray);
+    opacity: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: var(--highlight);
+      color: var(--dark);
+    }
+
+    &.active {
+      background: var(--highlight);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+  }
+
+  // Pages at the top level (outside any folder) line up with the sections.
+  ul.explorer-ul > li.nav-file {
+    order: 98;
+  }
+}
