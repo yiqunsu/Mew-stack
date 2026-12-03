@@ -5,7 +5,7 @@
 本文件只放**始终生效的红线**和**规则地图**。详细规则在 `.rule/` 中，按需阅读：做某类事之前，先读地图里对应的文件。
 
 ## 红线（始终生效）
-- **语言**：仓库内的知识内容用中文。
+- **语言**：仓库内的知识内容用中文；commit、PR、issue 一律用英文。
 - **吸收，不评判**：`sources/` 和 `concepts/` 只中立地记录各家说法，不写质疑；讨论放 `discussions/`，只由用户发起。
 - **用户的决定权**：以下事项只能提议，由用户确认后执行：
   - 创建或修改 `principles/`
@@ -23,5 +23,6 @@
 | [.rule/knowledge-layers.md](.rule/knowledge-layers.md) | 写 source、改概念卡、融合卡片，或处理 principles / experiments / discussions | 吸收不评判、各层职责、卡片状态、融合流程 |
 | [.rule/harness.md](.rule/harness.md) | 摄入新来源，或填写 `harness` 字段 | harness 的定义、取值、提议新路径 |
 | [.rule/citations.md](.rule/citations.md) | 抓取外部内容、写 source，或补充背景知识 | 引用长度、可靠性标注、背景补充 |
+| [.rule/git.md](.rule/git.md) | 写 commit message、开 PR、写 issue 之前 | 英文 commit 格式、原子提交、PR 与 issue |
 
 新增规则时：始终生效的一句话写进「红线」，细节写进 `.rule/` 下的文件，并在地图中登记"何时读"。
