@@ -162,6 +162,7 @@ sh scripts/install-hooks.sh
 ```text
 Mew-stack/
 ├── vault/              全部知识：Obsidian 打开这里，网站只发布这里
+│   ├── index.md        网站首页与知识仪表盘（自动生成）
 │   ├── harness/        各条 harness 路径的主页（谱系由人维护）
 │   ├── sources/        来源笔记：一个演讲或文章一份
 │   ├── concepts/       概念层：不断吸收和融合的上层概念卡

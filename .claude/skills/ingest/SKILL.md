@@ -53,7 +53,7 @@ argument-hint: <URL> [补充说明，如"重点关注 X"]
 
 ## 第 4 步：更新索引并检查
 - 在对应路径页（`vault/harness/<路径>.md`）的「谱系」一节补上新来源和新概念，写明它们在路径中的位置。这一节由人工维护。
-- 运行 `python3 scripts/mew.py build`，自动生成来源表、概念表、路径页的内容列表，以及 README.md 的徽章和知识快照。不要手改这些自动区块。
+- 运行 `python3 scripts/mew.py build`，自动生成网站首页仪表盘、来源表、概念表、路径页的内容列表，以及 README.md 的徽章和知识快照。不要手改这些自动区块。
 - 运行 `python3 scripts/mew.py check`，按报错信息修复，直到没有错误（见 `.rule/tooling.md`）。
 
 ## 第 5 步：向用户汇报（简短）

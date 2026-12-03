@@ -263,6 +263,50 @@ def gen_harness_cards(notes, path):
     return "\n".join(lines)
 
 
+def gen_home_dashboard(notes, pages):
+    """HTML for the top of the home page. No blank lines, so Markdown keeps it as one HTML block."""
+    concepts = [n for n in notes if n.kind == "concepts"]
+    n_src = sum(1 for n in notes if n.kind == "sources")
+    pct = maturity(concepts)
+    circ = 2 * 3.14159 * 42
+    status_names = {"candidate": "候选", "tested": "已验证", "evergreen": "常青", "rejected": "不适用"}
+    counts = "".join(
+        '<span class="mew-status mew-{0}"><b>{1}</b> {2}</span>'.format(
+            s, sum(1 for n in concepts if n.meta.get("status") == s), status_names[s])
+        for s in STATUSES)
+    arc = ('<circle cx="50" cy="50" r="42" class="mew-ring-fill" stroke-dasharray="{:.1f} {:.1f}" '
+           'transform="rotate(-90 50 50)"/>'.format(circ * pct / 100, circ)) if pct else ""
+    ring = ('<svg class="mew-ring" viewBox="0 0 100 100" role="img" aria-label="成熟度 {0}%">'
+            '<circle cx="50" cy="50" r="42" class="mew-ring-track"/>{1}'
+            '<text x="50" y="50" class="mew-ring-pct">{0}%</text>'
+            '<text x="50" y="66" class="mew-ring-label">成熟度</text></svg>').format(pct, arc)
+    cards = []
+    for p in ordered_paths(pages):
+        con = in_path(notes, "concepts", p)
+        m = maturity(con)
+        cards.append(
+            '<a class="mew-card internal" href="./harness/{0}">'
+            '<span class="mew-card-title"><code>{0}</code> {1}</span>'
+            '<span class="mew-card-summary">{2}</span>'
+            '<span class="mew-card-meta">{3} 个来源 · {4} 张概念卡'
+            '<span class="mew-bar"><span style="width:{5}%"></span></span>{5}%</span>'
+            '</a>'.format(p, pages[p].meta.get("title", p).split("：", 1)[-1],
+                          pages[p].meta.get("summary", ""), len(in_path(notes, "sources", p)), len(con), m))
+    return "\n".join([
+        '<div class="mew-dashboard">',
+        '<div class="mew-hero">',
+        '<div class="mew-hero-text">',
+        '<span class="mew-eyebrow">KNOWLEDGE BASE</span>',
+        '<span class="mew-headline">{} 张概念卡 · {} 个来源 · {} 条 harness 路径</span>'.format(
+            len(concepts), n_src, len(pages)),
+        '<span class="mew-statuses">{}</span>'.format(counts),
+        '</div>',
+        ring,
+        '</div>',
+        '<div class="mew-cards">',
+    ] + cards + ['</div>', '</div>'])
+
+
 def gen_readme_badges(notes, paths):
     n_src = sum(1 for n in notes if n.kind == "sources")
     n_con = sum(1 for n in notes if n.kind == "concepts")
@@ -297,6 +341,7 @@ def gen_readme_snapshot(notes, paths):
 def generated_blocks(notes, pages):
     blocks = {
         "README.md": {"badges": gen_readme_badges(notes, pages), "snapshot": gen_readme_snapshot(notes, pages)},
+        "vault/index.md": {"dashboard": gen_home_dashboard(notes, pages)},
         "vault/sources/index.md": {"sources": gen_sources_table(notes)},
         "vault/concepts/index.md": {"concepts": gen_concepts_table(notes)},
         "vault/harness/index.md": {"paths": gen_harness_overview(notes, pages)},
