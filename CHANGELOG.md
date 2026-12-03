@@ -8,6 +8,9 @@ All notable changes to Mew-stack are recorded here. The format follows
 - **MINOR**: new features, new harness paths, or a batch of new sources
 - **PATCH**: fixes and small additions
 
+Before 1.0.0 the structure is still settling, so incompatible structure
+changes bump MINOR instead of MAJOR. 1.0.0 marks a stable structure.
+
 ## [Unreleased]
 
 ### Added
@@ -15,6 +18,7 @@ All notable changes to Mew-stack are recorded here. The format follows
   with a license badge in the README
 
 ### Changed
+- Before 1.0.0, incompatible structure changes bump MINOR instead of MAJOR
 - CI uses `actions/checkout@v7` and `actions/setup-python@v7`, which run on Node.js 24
 
 ## [0.3.0] - 2026-12-04
