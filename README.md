@@ -106,7 +106,7 @@ flowchart LR
 
 - [Claude Code](https://claude.com/claude-code)：运行 `/ingest` 等 skill
 - Python 3.9+：运行 `scripts/mew.py`，只用标准库，不需要安装依赖
-- [Obsidian](https://obsidian.md/)（可选）：浏览双链和图谱
+- [Obsidian](https://obsidian.md/)（可选）：浏览双链和图谱；安装 Dataview 插件后可以使用 [DASHBOARD.md](DASHBOARD.md)
 
 **摄入第一份素材**
 
@@ -170,6 +170,7 @@ Mew-stack/
 ├── scripts/        mew CLI 与 git hooks
 ├── assets/         图片资源
 ├── INDEX.md        总索引（Harness 谱系由人维护，表格自动生成）
+├── DASHBOARD.md    Obsidian 仪表盘（需要 Dataview 插件）
 ├── CLAUDE.md       agent 的红线与规则地图
 ├── .rule/          各项规则的详细说明，agent 按需阅读
 └── .claude/skills/ 知识库自身的 skills，例如 /ingest
