@@ -172,6 +172,8 @@ Mew-stack/
 │   ├── stack/          可执行资产：skills、lint 规则、项目模板
 │   ├── templates/      各类笔记的模板（不发布）
 │   └── dashboard.md    Obsidian 仪表盘，需要 Dataview 插件（不发布）
+├── quartz/             网站的样式和图标（Quartz）
+├── quartz.config.yaml  网站配置
 ├── scripts/            mew CLI 与 git hooks
 ├── assets/             图片资源
 ├── CLAUDE.md           agent 的红线与规则地图

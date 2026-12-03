@@ -24,6 +24,6 @@
 | [.rule/harness.md](.rule/harness.md) | 摄入新来源，或填写 `harness` 字段 | harness 的定义、取值、提议新路径 |
 | [.rule/citations.md](.rule/citations.md) | 抓取外部内容、写 source，或补充背景知识 | 引用长度、可靠性标注、背景补充 |
 | [.rule/git.md](.rule/git.md) | 写 commit message、开 PR、写 issue 之前 | 英文 commit 格式、原子提交、PR 与 issue、更新日志 |
-| [.rule/tooling.md](.rule/tooling.md) | 改完内容后、提交之前，或 CI 检查失败时 | mew CLI 的命令、自动区块、CI 与本地 hooks |
+| [.rule/tooling.md](.rule/tooling.md) | 改完内容后、提交之前、改网站时，或 CI 检查失败时 | mew CLI 的命令、自动区块、CI 与本地 hooks、网站 |
 
 新增规则时：始终生效的一句话写进「红线」，细节写进 `.rule/` 下的文件，并在地图中登记"何时读"；能写成自动检查的，同时加进 `scripts/mew.py`。

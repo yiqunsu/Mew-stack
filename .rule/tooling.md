@@ -28,6 +28,12 @@
 - 每次推送到 `main` 和每个 PR 都会在 GitHub Actions 中运行 `check` 和 `lint-commits`（`.github/workflows/check.yml`）。
 - 运行 `sh scripts/install-hooks.sh` 可以在本地安装同样的检查：提交前运行 `check`，写完 commit message 后运行 `lint-msg`。
 
+## 网站
+- 网站用 [Quartz](https://quartz.jzhao.xyz) 从 `vault/` 生成。（发布流程将在网站上线时加入。）
+- 站点设置在根目录的 `quartz.config.yaml`（只写和 Quartz 默认值不同的部分），样式在 `quartz/styles/custom.scss`，图标在 `quartz/static/`。
+- `vault/templates/`、`vault/dashboard.md` 不发布，见 `quartz.config.yaml` 的 `ignorePatterns`。
+- 首页仪表盘的 HTML 由 `mew build` 生成，样式类名以 `mew-` 开头，改样式时两边要对应。
+
 ## 修改 mew 本身
 - 新增一条规则时，优先考虑能否在 `mew.py` 里写成检查，而不只是写进文档。
 - 报错信息要写明怎么修复，并指向对应的 `.rule/` 文件。

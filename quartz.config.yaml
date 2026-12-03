@@ -1,0 +1,47 @@
+# Website configuration for Quartz (https://quartz.jzhao.xyz).
+# Only the settings that differ from Quartz's defaults are listed here.
+# The site is built from vault/ by .github/workflows/deploy.yml.
+extends: default
+configuration:
+  pageTitle: Mew-stack
+  pageTitleSuffix: " · Mew-stack"
+  locale: zh-CN
+  baseUrl: yiqunsu.github.io/Mew-stack
+  analytics: null
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - dashboard.md
+  theme:
+    colors:
+      lightMode:
+        light: "#fcfaff"
+        lightgray: "#ebe3f5"
+        gray: "#a597b8"
+        darkgray: "#4a3f5c"
+        dark: "#2a1d3d"
+        secondary: "#8a4fd6"
+        tertiary: "#d0609e"
+        highlight: rgba(167, 123, 240, 0.12)
+        textHighlight: "#fbd3ee99"
+      darkMode:
+        light: "#160820"
+        lightgray: "#33213f"
+        gray: "#7d6b8f"
+        darkgray: "#ddd0ec"
+        dark: "#f3eafb"
+        secondary: "#c4a3f7"
+        tertiary: "#f4a9d8"
+        highlight: rgba(167, 123, 240, 0.16)
+        textHighlight: "#a77bf055"
+plugins:
+  - source: "@quartz-community/note-properties"
+    options:
+      hidePropertiesView: true
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/yiqunsu/Mew-stack
+        Discord Community: null # remove Quartz's default link
+        更新日志: https://github.com/yiqunsu/Mew-stack/blob/main/CHANGELOG.md
