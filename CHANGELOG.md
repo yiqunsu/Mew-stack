@@ -10,6 +10,10 @@ All notable changes to Mew-stack are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Licenses: CC BY 4.0 for the notes (`LICENSE`) and MIT for the code (`scripts/LICENSE`),
+  with a license badge in the README
+
 ### Changed
 - CI uses `actions/checkout@v7` and `actions/setup-python@v7`, which run on Node.js 24
 

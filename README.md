@@ -15,6 +15,7 @@
 <img alt="concepts" src="https://img.shields.io/badge/concepts-6-b48ead">
 <img alt="harness paths" src="https://img.shields.io/badge/harness_paths-2-b48ead">
 <a href="https://github.com/yiqunsu/Mew-stack/actions/workflows/check.yml"><img alt="check" src="https://github.com/yiqunsu/Mew-stack/actions/workflows/check.yml/badge.svg"></a>
+<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-CC_BY_4.0-6c757d"></a>
 <img alt="last commit" src="https://img.shields.io/github/last-commit/yiqunsu/Mew-stack?color=6c757d">
 </p>
 <!-- mew:badges:end -->
@@ -186,4 +187,9 @@ Mew-stack/
 
 ## 许可证
 
-尚未选择许可证。在选定之前，本仓库内容保留所有权利。
+内容和代码分开授权：
+
+- **笔记内容**（sources、concepts、principles 等 Markdown 文件）采用 [CC BY 4.0](LICENSE)：可以自由引用、转载和改编，注明出处即可。
+- **代码**（`scripts/` 下的 mew CLI 与 git hooks）采用 [MIT](scripts/LICENSE)。
+
+来源笔记中引用的原文、演讲内容等，版权归原作者所有，不在上述授权范围内。

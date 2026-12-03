@@ -219,6 +219,9 @@ def gen_readme_badges(notes, paths):
         parts.append('<a href="https://github.com/{0}/actions/workflows/check.yml">'
                      '<img alt="check" src="https://github.com/{0}/actions/workflows/check.yml/badge.svg"></a>'
                      .format(REPO_SLUG))
+    if (ROOT / "LICENSE").exists():
+        parts.append('<a href="LICENSE"><img alt="license" '
+                     'src="https://img.shields.io/badge/license-CC_BY_4.0-6c757d"></a>')
     parts.append('<img alt="last commit" src="https://img.shields.io/github/last-commit/{0}?color=6c757d">'
                  .format(REPO_SLUG))
     return "<p align=\"center\">\n" + "\n".join(parts) + "\n</p>"
