@@ -1,0 +1,28 @@
+# 工具规则：mew CLI
+
+**何时读**：改完任何内容之后、提交之前，或者 CI 检查失败时。
+
+`scripts/mew.py` 把本仓库的规则变成自动检查。只用 Python 标准库（3.9+），不需要安装依赖。
+
+## 命令
+
+| 命令 | 作用 | 何时运行 |
+|---|---|---|
+| `python3 scripts/mew.py build` | 重新生成自动区块：INDEX.md 的来源表和概念表、README.md 的徽章和知识快照 | 新增或修改了 source、concept、CHANGELOG 之后 |
+| `python3 scripts/mew.py check` | 检查 frontmatter、harness 取值、双链、融合残留、Harness 谱系是否完整、自动区块是否最新 | `build` 之后、提交之前 |
+| `python3 scripts/mew.py lint-commits <range>` | 按 [git.md](git.md) 检查一段提交的 message | 推送之前，例如 `origin/main..HEAD` |
+| `python3 scripts/mew.py lint-msg <file>` | 检查单条 commit message | 写完 commit message 之后 |
+
+标准流程：改内容 → `build` → `check` → 提交。
+
+## 自动区块
+- 文件中 `<!-- mew:名称:start -->` 和 `<!-- mew:名称:end -->` 之间的内容由 `build` 生成，**不要手改**，改了也会被覆盖，`check` 也会报错。
+- INDEX.md 的「Harness 谱系」**不是**自动区块，由人工维护：每个来源和概念都必须出现在对应路径下，`check` 会检查这一点。
+
+## 报错处理
+- 每条报错都写明了修复方法，照做即可。
+- 不要为了让检查通过而绕过规则，例如删掉必填字段、把链接改成纯文本。确实需要调整规则时，先向用户提议。
+
+## 修改 mew 本身
+- 新增一条规则时，优先考虑能否在 `mew.py` 里写成检查，而不只是写进文档。
+- 报错信息要写明怎么修复，并指向对应的 `.rule/` 文件。

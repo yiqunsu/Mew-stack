@@ -18,4 +18,4 @@ source 笔记中的「Harness 定位」一节要写两件事：
 ## 新增路径
 - 遇到不属于任何已有路径的来源时，**不要自行新增路径**，`harness` 字段暂时留空。
 - 在汇报中提议新路径：名称（小写英文，如 `research`）和一句话定义。
-- 用户确认后，再在 `INDEX.md`「Harness 谱系」和 `README.md` 的基因表中加入，并回填 `harness` 字段。
+- 用户确认后，在 `INDEX.md`「Harness 谱系」中新增一节 `` ### `路径名`：中文名 ``（`mew check` 从这些标题读取合法的路径），在 `README.md` 的基因表中加一行，再回填 `harness` 字段并运行 `python3 scripts/mew.py build`。

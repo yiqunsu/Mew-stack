@@ -49,7 +49,8 @@ Group heading                                     ← 改动多时按类型分�
 ## 版本与更新日志
 - 版本号遵循 `CHANGELOG.md` 开头定义的规则：MAJOR 为结构或规则的不兼容变化，MINOR 为新功能、新路径或一批新来源，PATCH 为修正和小幅补充。
 - 有值得记录的改动时，在 `CHANGELOG.md` 的 `[Unreleased]` 下用英文补一条，按 Added / Changed / Removed / Fixed 分组。
-- 发布新版本时：把 `[Unreleased]` 改成版本号和日期，更新文末的比较链接和 README 的版本徽章，提交后打 tag（如 `v0.4.0`）并创建 GitHub Release。发布需要用户同意。
+- 发布新版本时：把 `[Unreleased]` 改成版本号和日期，更新文末的比较链接，运行 `python3 scripts/mew.py build` 刷新版本徽章，提交后打 tag（如 `v0.4.0`）并创建 GitHub Release。发布需要用户同意。
+- 提交前用 `python3 scripts/mew.py lint-commits origin/main..HEAD` 检查 message。
 
 ## 参考
 - Chris Beams, *How to Write a Git Commit Message*（七条规则）

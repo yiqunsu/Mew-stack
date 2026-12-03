@@ -7,6 +7,8 @@
   <sub>An agent-maintained, human-curated knowledge base of agent harness methodologies.</sub>
 </p>
 
+<!-- 徽章由 `python3 scripts/mew.py build` 自动生成，请勿手改。 -->
+<!-- mew:badges:start -->
 <p align="center">
 <img alt="version" src="https://img.shields.io/badge/version-0.2.0-ff8fb1">
 <img alt="sources" src="https://img.shields.io/badge/sources-1-b48ead">
@@ -14,6 +16,7 @@
 <img alt="harness paths" src="https://img.shields.io/badge/harness_paths-2-b48ead">
 <img alt="last commit" src="https://img.shields.io/github/last-commit/yiqunsu/Mew-stack?color=6c757d">
 </p>
+<!-- mew:badges:end -->
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
@@ -83,6 +86,7 @@ flowchart LR
     A["捕获<br/>/ingest 链接"] --> B["提炼<br/>读卡、改写、融合"]
     B --> V["验证<br/>做实验"]
     V --> F["固化<br/>原则 → stack/"]
+    A -.-> K["mew build / check<br/>自动生成索引并检查"]
 ```
 
 | 阶段 | 做什么 | 卡片状态 |
@@ -99,6 +103,7 @@ flowchart LR
 **需要的工具**
 
 - [Claude Code](https://claude.com/claude-code)：运行 `/ingest` 等 skill
+- Python 3.9+：运行 `scripts/mew.py`，只用标准库，不需要安装依赖
 - [Obsidian](https://obsidian.md/)（可选）：浏览双链和图谱
 
 **摄入第一份素材**
@@ -117,16 +122,29 @@ cd Mew-stack && claude
 /ingest https://example.com/some-talk-or-article
 ```
 
+**生成索引并检查**
+
+```bash
+python3 scripts/mew.py build
+```
+
+```bash
+python3 scripts/mew.py check
+```
+
 **随手收藏**：在手机上看到好文章时，用 [Ingest request](../../issues/new?template=ingest-request.yml) 模板开一个 issue，之后让 agent 批量摄入。
 
 ## 知识快照
 
+<!-- 下方内容由 `python3 scripts/mew.py build` 自动生成，请勿手改。 -->
+<!-- mew:snapshot:start -->
 | Harness 路径 | 来源 | 概念 |
 |---|---|---|
 | `coding` | 1 | 6 |
 | `general` | 0 | 0 |
 
 概念卡状态：`candidate` 6 · `tested` 0 · `evergreen` 0 · `rejected` 0
+<!-- mew:snapshot:end -->
 
 完整的来源和概念列表见 [INDEX.md](INDEX.md)。
 
@@ -141,8 +159,9 @@ Mew-stack/
 ├── discussions/    不同取向的讨论与选择
 ├── stack/          可执行资产：skills、lint 规则、项目模板
 ├── _templates/     各类笔记的模板
+├── scripts/        mew CLI
 ├── assets/         图片资源
-├── INDEX.md        总索引
+├── INDEX.md        总索引（Harness 谱系由人维护，表格自动生成）
 ├── CLAUDE.md       agent 的红线与规则地图
 ├── .rule/          各项规则的详细说明，agent 按需阅读
 └── .claude/skills/ 知识库自身的 skills，例如 /ingest

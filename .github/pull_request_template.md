@@ -12,4 +12,6 @@
 
 ## Checklist
 
+- [ ] `python3 scripts/mew.py build` has been run
+- [ ] `python3 scripts/mew.py check` passes
 - [ ] CHANGELOG.md has an entry under [Unreleased], if the change is notable
