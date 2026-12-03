@@ -3,7 +3,7 @@ title: 代码库是 agent 的输入
 aliases: [Codebase as Garden, Codebase as Agent Input, Pattern Propagation]
 status: candidate
 sources: ["[[2026-11-11-lauren-tan-all-code-is-slop]]"]
-related: ["[[inverted-trust-pyramid]]", "[[ban-nuanced-patterns]]", "[[comments-as-escape-hatch]]"]
+related: ["[[inverted-trust-pyramid]]", "[[deterministic-guardrails]]"]
 harness: [coding]
 tags: [agentic-engineering, code-quality, tech-debt]
 created: 2026-12-03

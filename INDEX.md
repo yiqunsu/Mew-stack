@@ -7,9 +7,11 @@ Mew-stack 收集的各条 harness 路径。新增路径需要用户确认。
 ### `coding`：软件工程 harness
 让 agent 写出可信的代码，并逐步走向自动化的软件工厂。
 - **走向软件工厂**：[[2026-11-11-lauren-tan-all-code-is-slop]]
-  - 骨架：[[inverted-trust-pyramid]]、[[corrections-become-checks]]、[[inner-loop-before-outer-loop]]
-  - 代码库护栏：[[codebase-as-agent-input]]、[[ban-nuanced-patterns]]、[[directory-as-context]]、[[comments-as-escape-hatch]]、[[lint-errors-as-prompts]]
-  - 验证：[[verification-artifacts]]、[[runtime-verification]]、[[feature-map]]、[[formal-verification]]、[[property-based-testing]]、[[statecharts]]、[[cheap-rigor]]
+  - 总纲：[[inverted-trust-pyramid]]
+  - 前提：[[codebase-as-agent-input]]
+  - 金字塔第 1–2 层：[[deterministic-guardrails]]
+  - 金字塔第 3 层：[[verification-loop]]、[[rigorous-verification]]
+  - 下一步：[[software-factory]]
 
 ### `general`：跨路径通用
 （暂无。某个概念被验证在多条路径上都成立时，由用户决定把它标为 general。）
@@ -24,21 +26,12 @@ Mew-stack 收集的各条 harness 路径。新增路径需要用户确认。
 
 | 概念 | 状态 | 来源数 | 主题 |
 |---|---|---|---|
-| [[inverted-trust-pyramid]] 倒金字塔信任模型 | candidate | 1 | guardrails |
-| [[codebase-as-agent-input]] 代码库是 agent 的输入 | candidate | 1 | code-quality |
-| [[ban-nuanced-patterns]] 禁用细微模式 | candidate | 1 | api-design |
-| [[directory-as-context]] 目录即上下文 | candidate | 1 | architecture |
-| [[comments-as-escape-hatch]] 注释是逃生舱口 | candidate | 1 | code-quality |
-| [[lint-errors-as-prompts]] 报错信息即 prompt | candidate | 1 | lint |
-| [[corrections-become-checks]] 纠正即检查 | candidate | 1 | workflow |
-| [[verification-artifacts]] 验证产物 | candidate | 1 | code-review |
-| [[runtime-verification]] 运行时验证 | candidate | 1 | verification |
-| [[feature-map]] 功能地图 | candidate | 1 | verification |
-| [[formal-verification]] 形式化验证 | candidate | 1 | formal-methods |
-| [[property-based-testing]] 基于属性的测试 | candidate | 1 | testing |
-| [[statecharts]] 状态图 | candidate | 1 | modeling |
-| [[cheap-rigor]] 严谨变便宜 | candidate | 1 | economics |
-| [[inner-loop-before-outer-loop]] 先修内循环，再造外循环 | candidate | 1 | automation |
+| [[inverted-trust-pyramid]] 倒金字塔信任模型 | candidate | 1 | 总纲 |
+| [[codebase-as-agent-input]] 代码库是 agent 的输入 | candidate | 1 | 前提 |
+| [[deterministic-guardrails]] 确定性护栏（含纠正即检查、禁用细微模式、目录即上下文、报错信息即 prompt、注释是逃生舱口） | candidate | 1 | guardrails |
+| [[verification-loop]] 验证闭环（含运行时验证、功能地图、验证产物） | candidate | 1 | verification |
+| [[rigorous-verification]] 严谨验证（含严谨变便宜、形式化验证、基于属性的测试、状态图） | candidate | 1 | verification |
+| [[software-factory]] 软件工厂（含先修内循环，再造外循环） | candidate | 1 | automation |
 
 ## 讨论
 

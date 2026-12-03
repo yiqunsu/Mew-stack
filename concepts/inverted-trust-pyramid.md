@@ -3,7 +3,7 @@ title: 倒金字塔信任模型
 aliases: [Inverted Trust Pyramid, Trust Pyramid]
 status: candidate
 sources: ["[[2026-11-11-lauren-tan-all-code-is-slop]]"]
-related: ["[[corrections-become-checks]]", "[[codebase-as-agent-input]]", "[[ban-nuanced-patterns]]", "[[runtime-verification]]", "[[formal-verification]]"]
+related: ["[[codebase-as-agent-input]]", "[[deterministic-guardrails]]", "[[verification-loop]]", "[[rigorous-verification]]", "[[software-factory]]"]
 harness: [coding]
 tags: [agentic-engineering, guardrails]
 created: 2026-12-03
