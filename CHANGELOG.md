@@ -13,6 +13,11 @@ changes bump MINOR instead of MAJOR. 1.0.0 marks a stable structure.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
+Website: the knowledge base is published at https://yiqunsu.github.io/Mew-stack/,
+with all notes moved into `vault/`.
+
 ### Added
 - Licenses: CC BY 4.0 for the notes (`LICENSE`) and MIT for the code (`scripts/LICENSE`),
   with a license badge in the README
@@ -86,7 +91,8 @@ First version of the knowledge base.
 - Agent rules split into always-on red lines (CLAUDE.md) and on-demand files (`.rule/`)
 - English conventions for commits, pull requests and issues
 
-[Unreleased]: https://github.com/yiqunsu/Mew-stack/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/yiqunsu/Mew-stack/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/yiqunsu/Mew-stack/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/yiqunsu/Mew-stack/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/yiqunsu/Mew-stack/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/yiqunsu/Mew-stack/releases/tag/v0.1.0
