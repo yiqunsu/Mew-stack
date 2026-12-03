@@ -10,6 +10,9 @@ All notable changes to Mew-stack are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- CI uses `actions/checkout@v7` and `actions/setup-python@v7`, which run on Node.js 24
+
 ## [0.3.0] - 2026-12-04
 
 Guardrails: the rules in CLAUDE.md become automated checks.
