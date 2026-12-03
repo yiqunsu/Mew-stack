@@ -51,6 +51,7 @@
 
 - [INDEX.md](INDEX.md)：所有来源、概念和 Harness 谱系的总索引
 - [_templates/](_templates/)：笔记模板
-- [CLAUDE.md](CLAUDE.md)：agent 在本仓库工作时遵守的约定
+- [CLAUDE.md](CLAUDE.md)：agent 在本仓库工作时遵守的红线和规则地图
+- [.rule/](.rule/)：各项规则的详细说明，agent 按需阅读
 
 用 Obsidian 打开本目录即可浏览 `[[双链]]`；它也是纯 Markdown，agent 可以直接读取。

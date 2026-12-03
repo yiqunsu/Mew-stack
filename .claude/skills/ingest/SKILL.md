@@ -8,7 +8,11 @@ argument-hint: <URL> [补充说明，如"重点关注 X"]
 
 输入：`$ARGUMENTS`，第一个词是 URL，其余是用户的补充说明。
 
-开始前先读一遍仓库根目录的 `CLAUDE.md`，严格遵守其中的约定（语言、命名、分层、引用规则）。
+开始前先读仓库根目录的 `CLAUDE.md`（红线），再读本流程用到的四份详细规则：
+- `.rule/writing.md`：命名、双链、frontmatter
+- `.rule/knowledge-layers.md`：吸收不评判、吸收进已有卡的方法、融合流程
+- `.rule/harness.md`：harness 字段与新路径提议
+- `.rule/citations.md`：引用、可靠性、背景补充
 
 ## 第 0 步：去重
 - 在 `sources/` 中用 grep 搜索该 URL 和标题关键词。
